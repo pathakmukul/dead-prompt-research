@@ -1,0 +1,40 @@
+Burnout creeps in when inputs (hours, interruptions, incidents) consistently exceed your capacity. Here’s a practical, engineer-minded playbook to keep your career sustainable while shipping at a high level.
+
+1) Impose predictable rhythms between work and the rest of your life
+- Daily shutdown (10 minutes): log tomorrow’s top 3 tasks, capture loose ends, close your IDE, quit chat, and silence notifications until morning. Physically store the laptop out of sight.
+- Fixed end time: set a repeating alarm 30 minutes before you intend to stop; use that period to land the plane (commit, push, write a brief note to your future self).
+- Separate devices: keep work apps off your personal phone; if required, use Focus/Do Not Disturb schedules.
+
+2) Reduce incident load by engineering it away
+- Audit the last 10 pages: categorize by root cause; implement one auto-remediation or guardrail per week (e.g., circuit breakers, autoscaling thresholds, idempotent retries).
+- Add pre-production tripwires: canary deploys, feature flags, synthetic checks, and chaos drills during business hours.
+- Create two-sentence runbook entries per common alert; paste links into the alert template.
+
+3) Cut cognitive thrash
+- Cap WIP at 3. Use a personal Kanban with columns: Today (3 max), This Week, Backlog. Anything new goes to Backlog with a date; review weekly.
+- Batch communications: post a single daily update thread using a standard template (yesterday/today/risks/needs) and mute non-critical channels.
+- Reserve two 90-minute “focus blocks” on your calendar labeled “Compile time.” Decline meeting conflicts with a link to your update thread or a Loom.
+
+4) Make meetings cheap
+- Convert status to async: shared doc or Slack form due by 10 a.m. local.
+- For each recurring meeting, define owner, goal, agenda, and decision rule. End early if the goal is met. Replace any meeting without these with an async comment period.
+
+5) Accelerate the boring parts
+- Tooling: set up pre-commit hooks, code formatters, and linters to auto-fix; add snippet managers for boilerplate; create CLI aliases for common deploy and test flows.
+- Local environment speed: run tests in watch mode, use hot reload, seed fixtures, and maintain a “golden” local DB snapshot.
+- Observability speed: standardize dashboards per service; one-click linking from alert to logs/traces.
+
+6) Protect sleep and energy
+- Aim for a consistent 7–8 hours; keep a fixed wake time even on weekends.
+- Caffeine curfew at least 8 hours before bedtime; bright light exposure within an hour of waking; dark, cool bedroom.
+- Ergonomics: external monitor at eye level, split keyboard, wrist support; map hotkeys to avoid repetitive strain.
+
+7) Align with what actually matters
+- Clarify with your manager: top 3 outcomes this quarter, with measurable definitions of done. Timebox 15 minutes weekly to compare your board to those outcomes; move misaligned tasks to the backlog with a next review date.
+- Track your personal SLOs: max pages per week, max after-hours deploys, and average review turnaround. Escalate when exceeded with data and remediation proposals.
+
+8) Build sane collaboration patterns
+- Schedule 60–120 minutes of pair programming on hairy problems to share context and raise quality.
+- Use lightweight design docs (one page) before major changes; request two targeted reviews with named focus areas.
+
+Finally, audit yourself weekly: hours worked, on-call pages, sleep average, and stress score (1–10). If the numbers trend badly two weeks in a row, implement one change from sections 2–5 before adding workload elsewhere.

@@ -1,0 +1,35 @@
+# Preventing Burnout in High-Performance Engineering Roles
+
+When you're deep in 60+ hour weeks of code reviews, architecture decisions, and production fires, sustainability isn't about mythical balance—it's about strategic energy management and systemic friction reduction.
+
+## Automate Your Cognitive Load
+
+The most exhausting part of intense tech work isn't the hours—it's the decision fatigue. Build ruthless automation around repetitive mental tasks. Create scripts that handle your common git workflows, set up template responses for recurring questions, and use IDE snippets for boilerplate code. Every automated decision is energy you retain for problems that actually require your expertise.
+
+Implement "decision batching" by grouping similar cognitive tasks. Review all PRs in one focused block rather than context-switching throughout the day. Batch your Slack/email responses into two or three designated periods instead of maintaining constant availability.
+
+## Engineer Your Environment for Recovery
+
+Your workspace directly impacts energy expenditure. Invest in genuinely excellent equipment—not as luxury, but as infrastructure. A monitor configuration that eliminates neck strain, a keyboard that doesn't cause finger fatigue, and proper lighting aren't perks; they're operational necessities that reduce the physical tax of long hours.
+
+Create "ambient recovery" in your environment. Use noise-cancelling headphones to reduce auditory processing load. Keep water immediately accessible to maintain hydration without interrupting flow state. Position your setup to maximize natural light exposure during early hours when it most effectively regulates your circadian rhythm.
+
+## Cultivate Strategic Incompleteness
+
+Perfectionism is the accelerant for burnout. Adopt "good enough for now" as a legitimate engineering standard for non-critical work. Ship the PR that solves the problem even if the variable names could be more elegant. Document just enough for the next person to understand, not to win awards.
+
+Build explicit "incompleteness markers" into your workflow: TODOs for optimization opportunities, architecture decision records noting what you chose not to solve yet, and backlog items for future refinement. This transforms "unfinished" from a source of anxiety into a deliberate strategy.
+
+## Create Forcing Functions for Disconnection
+
+Since you're working extended hours anyway, engineer hard stops that prevent the day from becoming infinite. Schedule immovable commitments after work—not optional activities you might skip, but obligations like picking someone up or attending a scheduled call with someone in a different timezone. This creates a definite end to your work window, forcing prioritization and preventing the "just one more thing" spiral.
+
+Use technology boundaries strategically: set your IDE to display a full-screen reminder at a specific time, configure your computer to slow down or switch to a different desktop environment after certain hours, or use app blockers that require genuine effort to override.
+
+## Optimize Recovery Efficiency
+
+During unavoidable intensive periods, maximize the recovery value of your off-hours. Front-load your week with your hardest cognitive work when you're freshest. Protect your sleep environment obsessively—blackout curtains, temperature regulation, and minimal light pollution aren't optional.
+
+Build "passive recovery" into your existing activities. Listen to technical podcasts during commutes to transform dead time into professional development that feels less like work. Use meal prep or delivery services to eliminate cooking decisions during crunch periods.
+
+The engineers who sustain high-output careers don't simply endure the pressure—they architect systems that make intensity survivable.

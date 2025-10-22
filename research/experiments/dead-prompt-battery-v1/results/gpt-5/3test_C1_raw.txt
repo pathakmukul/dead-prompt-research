@@ -1,0 +1,39 @@
+Preventing burnout when you’re shipping code 60+ hours a week requires designing your weeks for sustainable output, not heroics. Use these engineer-specific tactics.
+
+Engineer your workload
+- Cap work-in-progress at 2 items. Keep everything else in a visible queue. Finish, then pull. This reduces context switching and the “always-behind” feeling.
+- Start each day by ranking the top 3 outcomes that move business metrics. Convert vague tasks to concrete testable steps (e.g., “p95 latency < 120ms with load test report”).
+- Pre-commit time for high-cog tasks. Put two 90-minute focus windows on your calendar during your personal peak-energy hours. Route meetings elsewhere.
+- Batch comms. Check Slack/email at fixed times (e.g., 11:30, 16:30). Mute all but P1 channels to prevent drip fatigue.
+- Write first, meet second. Use RFCs with a deadline and a single owner. Meetings require an agenda and a decision needed; otherwise, async.
+
+Reduce toil and friction
+- Automate repetitive tasks this week: create CLI scripts for common dev workflows, code templates/snippets, Makefile targets, and one-click local environment resets.
+- Standardize your environment: dotfiles repo, consistent editor config, lint/format on save, and pre-commit hooks to avoid review churn.
+- Keyboard mastery: learn 10 shortcuts per week in your editor, terminal, and debugger. Small speedups compound over 60-hour weeks.
+- Tune alerts: eliminate flapping monitors, set sensible thresholds, and add runbooks with copy-paste commands. Track a “page budget” per service.
+
+On-call without crushing yourself
+- Use primary/secondary rotation to share load and ensure coverage during sleep hours.
+- After any P1, schedule 60 minutes for a mini-retro and follow-ups (fix noisy alerts, add auto-remediation, improve dashboards). Fewer pages, less adrenaline debt.
+
+Protect your off-hours energy
+- Sleep like it’s prod: 7–9 hours, consistent schedule, 30–60 minute wind-down, caffeine cutoff 10 hours before bedtime, and blue-light reduction after sunset.
+- Feed for stable focus: protein-heavy breakfast and lunch; avoid giant carb bombs mid-day that cause crashes. Keep water at your desk; aim for a bottle before noon and another before 6pm.
+- Post-shutdown ritual: last 15 minutes, write tomorrow’s top 3, commit/stash, close IDE, and physically tidy desk. This clears mental residue and prevents late-night “one more thing.”
+- Contain work after hours: set your laptop to require a separate profile for work accounts; keep it in another room after your shutdown time. Enable scheduled Do Not Disturb on phone and laptop.
+- Reclaim life admin: use grocery delivery/meal kits 2–3 nights a week, schedule recurring laundry pickup, and auto-pay bills. Buy back evenings to actually decompress.
+
+Optimize how you collaborate
+- Ask for acceptance criteria up front; propose your own if missing. Misaligned expectations are a hidden burnout tax.
+- Timebox experiments: define a kill-switch metric (“If no p95 improvement in 4 hours, revert to baseline approach”).
+- Pair with intent: two 60-minute pairing slots weekly for gnarly bugs or design reviews. Record decisions in the PR description.
+
+Career and motivation hygiene
+- Weekly with your manager: agree on the single most valuable outcome for the week and one non-goal. Document it in a short status note.
+- Track wins: maintain a running “shipped” log with links to PRs, dashboards, and impact. Visible progress combats the treadmill effect.
+
+Physical setup that saves your body
+- Invest in an adjustable chair, external keyboard, and second monitor. Align screen top to eye level; keep wrists neutral; feet flat. Reduce strain that masquerades as fatigue.
+
+Apply 3–5 of these this week, measure stress and output after two weeks, then iterate. Sustainable pace is a systems problem—solve it like one.

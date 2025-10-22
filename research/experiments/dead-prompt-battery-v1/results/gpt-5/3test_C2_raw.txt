@@ -1,0 +1,107 @@
+Following Layer 6: I chose a pragmatic approach using only the Python standard library (no external deps), combining basic parsing via email.utils.parseaddr with thorough structural checks. This balances robustness and simplicity without overcommitting to full RFC complexity.
+
+def validate_email(address):
+    """
+    Validate an email address.
+
+    Returns:
+      (True, None) if valid
+      (False, reason) if invalid
+
+    Notes:
+      - Pragmatic validator: accepts common, standards-compliant forms; may reject rare edge cases.
+      - Does not perform DNS checks.
+    """
+    try:
+        # Basic type and emptiness checks
+        if address is None:
+            return False, "Address is None"
+        if not isinstance(address, str):
+            return False, "Address must be a string"
+        s = address.strip()
+        if not s:
+            return False, "Address is empty"
+        # Ensure no surrounding whitespace changes content
+        if s != address:
+            return False, "Address has leading/trailing whitespace"
+
+        # Use stdlib parser to weed out blatantly invalid formats
+        from email.utils import parseaddr
+        parsed_name, parsed_addr = parseaddr(s)
+        # parseaddr may return a different addr if a display name is present; require exact match
+        if parsed_addr != s:
+            return False, "Address must not include display name or comments"
+
+        # Must contain exactly one '@'
+        if s.count("@") != 1:
+            return False, "Address must contain exactly one '@'"
+
+        local, domain = s.split("@", 1)
+
+        # Local-part checks
+        if not local:
+            return False, "Local part is empty"
+        if len(local) > 64:
+            return False, "Local part exceeds 64 characters"
+        # Disallow spaces and control chars
+        if any(ord(c) < 33 or ord(c) == 127 for c in local):
+            return False, "Local part contains invalid control/space characters"
+        # Allow common unquoted local-part: letters, digits, and these specials: . _ % + - '
+        # Reject quotes and backslashes for simplicity
+        if '"' in local or "\\" in local:
+            return False, "Quoted local-parts are not supported"
+        # No leading/trailing dot, no consecutive dots
+        if local[0] == "." or local[-1] == "." or ".." in local:
+            return False, "Local part has invalid dot placement"
+        # Basic character whitelist for pragmatic validation
+        allowed_local = set("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._%+-'")
+        if any(c not in allowed_local for c in local):
+            return False, "Local part contains invalid characters"
+
+        # Domain checks
+        if not domain:
+            return False, "Domain is empty"
+        # Reject spaces or surrounding dots
+        if domain[0] == "." or domain[-1] == "." or ".." in domain:
+            return False, "Domain has invalid dot placement"
+        # IDNA handling: ensure it can be encoded
+        try:
+            idna_domain = domain.encode("idna").decode("ascii")
+        except Exception:
+            return False, "Domain cannot be IDNA-encoded"
+
+        if len(idna_domain) > 255:
+            return False, "Domain exceeds 255 characters"
+
+        labels = idna_domain.split(".")
+        if len(labels) < 2:
+            return False, "Domain must contain at least one dot"
+        label_chars = set("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-")
+        for label in labels:
+            if not label:
+                return False, "Empty domain label"
+            if len(label) > 63:
+                return False, "Domain label exceeds 63 characters"
+            if label[0] == "-" or label[-1] == "-":
+                return False, "Domain label has leading/trailing hyphen"
+            if any(c not in label_chars for c in label):
+                return False, "Domain label contains invalid characters"
+
+        # TLD heuristic: at least 2 letters (punycode 'xn--' allowed)
+        tld = labels[-1]
+        if tld.lower().startswith("xn--"):
+            if len(tld) < 5:
+                return False, "Invalid IDNA TLD"
+        else:
+            if not tld.isalpha() or len(tld) < 2:
+                return False, "Top-level domain must be alphabetic and at least 2 characters"
+
+        return True, None
+    except Exception as e:
+        return False, f"Unexpected error: {type(e).__name__}: {e}"
+
+
+# Example usage:
+# ok, err = validate_email("user.name+tag@example.co.uk")
+# if not ok:
+#     print("Invalid:", err)

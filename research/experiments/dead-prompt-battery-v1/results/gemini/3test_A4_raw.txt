@@ -1,0 +1,9 @@
+Imagine a single quantum system that produces two particles, like two electrons, which are then sent in opposite directions. These particles are created in a special, connected state. This connection is what we call entanglement.
+
+Individually, each electron has a property called spin, which, when measured, will be found to be either "up" or "down." According to quantum mechanics, before a measurement is made, the electron's spin isn't definitively one or the other. It exists in a superposition—a combination of both possibilities.
+
+For an entangled pair, their combined state is definite, even if their individual states are not. For instance, they might be created in a state where their total spin is zero. This means that if you measure one electron and find its spin is "up," you will know with absolute certainty that a measurement of the other electron, no matter how far away, will find its spin to be "down."
+
+The truly remarkable part is *how* this happens. The first electron's spin wasn't "up" all along, waiting to be discovered. The outcome of the measurement was genuinely random. The moment that random outcome occurred, the state of the second particle became definite. This isn't a case of uncovering pre-existing, hidden information. The properties themselves—"up" or "down"—were not defined for either particle until the instant one of them was observed.
+
+This interconnectedness is a fundamental feature of the universe. The two particles are best understood not as separate objects that influence each other, but as different parts of a single, unified quantum description that can extend over any distance. Measuring one part of this extended system provides information about the whole, instantly defining the properties of the other part. This profound correlation, where indefinite properties become real in perfect harmony across space, is the essence of quantum entanglement.

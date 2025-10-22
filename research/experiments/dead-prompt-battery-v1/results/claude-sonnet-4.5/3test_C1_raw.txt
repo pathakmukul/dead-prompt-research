@@ -1,0 +1,41 @@
+# Preventing Burnout in High-Pressure Tech Roles
+
+When you're deep in a 60-hour week, sustainable performance isn't about willpower—it's about engineering your environment and routines the same way you'd optimize a system under load.
+
+## Reframe Your Relationship with Time
+
+Stop measuring productivity by hours invested. Track completion of meaningful milestones instead. When you define "done" for each day before you start, you create natural stopping points that prevent the endless sprawl of "just one more thing." This mental shift transforms guilt about stopping into satisfaction about achieving predetermined goals.
+
+## Automate Your Recovery Protocols
+
+Just as you'd implement health checks in production systems, schedule non-negotiable personal maintenance windows. Block two-hour periods weekly for activities that genuinely recharge you—whether that's cooking elaborate meals, gaming, woodworking, or reading fiction. Treat these as critical infrastructure, not optional luxuries. Put them in your calendar with the same rigidity as client meetings.
+
+## Tactical Context Switching
+
+When you feel mental fatigue setting in, switch to radically different types of work rather than pushing through. If you've been debugging complex logic, shift to documentation. If you've been in design discussions, move to cleaning up technical debt. The cognitive variety prevents the specific type of exhaustion that comes from grinding on one problem type for hours.
+
+## Normalize Your Sleep Architecture
+
+Inconsistent sleep schedules compound stress exponentially. Commit to the same sleep and wake times—even on weekends—for 30 days. This biological regularity improves cognitive function more than any productivity hack. Use blue light filters after 8 PM and keep your bedroom genuinely dark and cool (around 65-68°F).
+
+## Create Micro-Wins Daily
+
+When everything feels overwhelming, engineer small, completeable tasks each morning that take under 30 minutes. Finishing them creates momentum and proves that progress is possible, which combats the learned helplessness that breeds burnout. This could be refactoring one function, writing three unit tests, or updating outdated documentation.
+
+## Cultivate External Identity Anchors
+
+Burnout intensifies when your entire self-worth derives from work performance. Deliberately invest in skill development completely unrelated to your job—learn a language, study music theory, experiment with photography. These external competencies provide psychological ballast when work becomes turbulent, reminding you that your value exists independent of your latest sprint performance.
+
+## Monitor Your Physiological Signals
+
+Track objective health metrics: resting heart rate, heart rate variability, sleep quality scores. When these trend negatively for several consecutive days, you're accumulating stress debt that will eventually crash your system. Respond to data, not just feelings.
+
+## Optimize Your Nutritional Input
+
+When you're exhausted, you'll default to convenient calories. Prepare slow-cooker meals on weekends that provide quality nutrition throughout the week. Stable blood sugar prevents the energy crashes that make everything feel harder than it is.
+
+## Strategic Career Positioning
+
+Finally, if intense pressure is permanent rather than cyclical, begin exploring lateral moves to teams or companies where sustainable pace is valued. Sometimes the solution isn't personal optimization—it's recognizing when a system is fundamentally incompatible with long-term human operation.
+
+Burnout isn't personal failure; it's a predictable outcome of unsustainable load. Apply the same problem-solving rigor to your own capacity management that you bring to engineering challenges.

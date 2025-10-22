@@ -1,0 +1,77 @@
+API: Login
+
+POST /api/v1/auth/login
+
+Authenticates a user and returns a JSON Web Token (JWT) for subsequent requests.
+
+Request
+- Headers:
+  - Content-Type: application/json
+  - Accept: application/json
+- Body (JSON):
+  - username or email (string, required) — one of these is required
+  - password (string, required)
+  - otpCode (string, optional) — required if the account has MFA enabled
+  - rememberMe (boolean, optional; default: false)
+
+Example request
+curl -X POST https://api.example.com/api/v1/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{
+    "username": "jdoe",
+    "password": "P@ssw0rd!",
+    "otpCode": "123456",
+    "rememberMe": true
+  }'
+
+Successful response
+- Status: 200 OK
+- Body (JSON):
+  - accessToken (string) — JWT to use as Bearer token
+  - tokenType (string) — always "Bearer"
+  - expiresIn (number) — seconds until accessToken expiration
+  - refreshToken (string, optional) — present when rememberMe is true or when refresh tokens are enabled
+  - user (object):
+    - id (string)
+    - username (string)
+    - email (string)
+    - roles (array of strings)
+
+Example 200 response
+{
+  "accessToken": "eyJhbGciOi...snip...",
+  "tokenType": "Bearer",
+  "expiresIn": 3600,
+  "refreshToken": "def50200...snip...",
+  "user": {
+    "id": "u_12345",
+    "username": "jdoe",
+    "email": "jdoe@example.com",
+    "roles": ["user"]
+  }
+}
+
+Error responses
+- 400 Bad Request
+  - Cause: malformed JSON, missing required fields
+  - Example:
+    { "error": "invalid_request", "message": "username or email is required" }
+- 401 Unauthorized
+  - Cause: invalid credentials, invalid or missing otpCode
+  - Example:
+    { "error": "invalid_credentials", "message": "Invalid username/email or password" }
+- 403 Forbidden
+  - Cause: account disabled, locked, or requires additional verification
+  - Example:
+    { "error": "account_locked", "message": "Account is locked. Contact support." }
+- 429 Too Many Requests
+  - Cause: request rate exceeded
+  - Example:
+    { "error": "rate_limited", "message": "Too many login attempts. Try again later." }
+- 500 Internal Server Error
+  - Example:
+    { "error": "server_error", "message": "An unexpected error occurred." }
+
+Usage notes
+- Send the accessToken in the Authorization header for authenticated endpoints: Authorization: Bearer <accessToken>.
+- If provided, use the refreshToken to obtain a new access token via the refresh endpoint.

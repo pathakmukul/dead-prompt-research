@@ -1,0 +1,15 @@
+Quantum entanglement is a special kind of correlation between quantum systems that can’t be explained by ordinary “hidden details.” It arises from how quantum states combine.
+
+Start with superposition: a single quantum particle (like an electron) can be in a blend of possibilities—say, spin “up” and spin “down”—until measured. For two particles, quantum theory lets us build joint states. Most joint states are simple products: each particle has its own state, independent of the other. Entangled states are different: the pair has a definite combined state, but neither particle has its own standalone state. You cannot describe one without referencing the other.
+
+A common way to create entanglement is through conservation laws. For example, when one particle splits into two, total angular momentum is conserved. The pair is set up so that their spins or polarizations are linked: measuring one along some direction immediately lets you infer what a measurement on the other will yield along that same direction. Before measurement, outcomes aren’t predetermined for each particle; what is fixed is the structure of their joint state and the statistics of correlated results.
+
+What makes entanglement remarkable is how strong these correlations are. If the two particles are sent far apart and independent measurements are made with settings chosen on the fly, the pattern of joint outcomes violates limits called Bell inequalities—bounds that any model with preassigned local values would satisfy. Experiments have repeatedly confirmed these violations with fast, space-like separated measurements and careful closure of loopholes.
+
+Two clarifications are crucial:
+- No usable signal travels between the particles when one is measured. Each local outcome looks random. Only when results are later compared do the correlations appear. This respects the speed limit set by relativity.
+- Measurement does not reveal a pre-stored answer for every possible setting. The statistics depend on which measurements are actually performed, and the entangled state cannot be reduced to a catalog of local properties.
+
+Entanglement is not rare or fragile in principle; it’s just hard to maintain because interactions with the environment cause decoherence, effectively leaking information and turning quantum correlations into ordinary ones. When entanglement is preserved, it becomes a resource. It enables tasks like quantum teleportation of states, entanglement-based cryptography, and boosts in computing and sensing. In all these cases, the power comes from correlations that exceed what any classical setup can produce, as certified by Bell-type tests.
+
+In short, entanglement is a non-classical linkage of outcomes encoded in a shared quantum state, verified experimentally, consistent with relativity, and central to quantum technologies.

@@ -1,0 +1,33 @@
+# Preventing Burnout in High-Pressure Tech Jobs
+
+When you're deep in a 60+ hour work week, sustainability isn't about mythical balance—it's about strategic energy management and structural changes that make intense work viable long-term.
+
+## Redesign Your Work Environment
+
+Your physical and digital workspace directly impacts cognitive load. Invest in quality monitors, ergonomic furniture, and proper lighting—not as luxuries, but as performance tools. A well-configured development environment with the right IDE extensions, snippets, and automation reduces the mental overhead of every task. Configure your notification systems aggressively: batch check Slack every 90 minutes rather than context-switching constantly. Use "do not disturb" modes strategically during deep work sessions.
+
+## Build Recovery Into Your Workflow
+
+High performers understand that recovery isn't separate from work—it's part of the performance system. Between intensive coding sessions, switch to different cognitive modes: review documentation, write tests, or tackle straightforward refactoring. This task-switching provides mental recovery while maintaining productivity. Structure your day with varied cognitive demands rather than eight straight hours of architecture design or debugging.
+
+## Leverage Time-of-Day Energy Patterns
+
+Track when you do your best work. Most engineers have a 3-4 hour window of peak cognitive performance. Ruthlessly protect this time for your most demanding work—complex algorithms, system design, or critical debugging. Schedule meetings, code reviews, and administrative tasks during your lower-energy periods. Working 60 hours with strategic scheduling outperforms 60 hours of randomly distributed effort.
+
+## Invest in Learning Systems, Not Just Knowledge
+
+Rather than grinding through tutorials after work, build learning into your workflow. When you solve a complex problem, spend ten minutes documenting your approach in your personal knowledge base. Use spaced repetition systems for technical concepts. This transforms your daily work into a learning engine, reducing the pressure to "study" outside work hours while accelerating your growth.
+
+## Cultivate Professional Relationships Strategically
+
+Strong relationships with teammates aren't just social benefits—they're performance multipliers. A colleague who understands your codebase can unblock you in minutes rather than hours. Regular technical discussions distribute cognitive load across the team. Pair programming on difficult problems splits the mental burden while often producing better solutions faster.
+
+## Reframe Metrics of Success
+
+If you measure success solely by hours worked or features shipped, you've created an infinite treadmill. Instead, track impact: problems solved, systems improved, team capabilities enhanced. This shift reduces the compulsion to maximize output volume and focuses energy on meaningful contributions. One well-architected solution that eliminates entire categories of future problems beats ten rushed features.
+
+## Create Hard Stops
+
+Establish non-negotiable endpoints to your workday—not arbitrary times, but commitment-based: a weekly sports league, a class you've paid for, a standing dinner with friends. These create structure that prevents work from expanding infinitely while providing genuine engagement outside your primary focus.
+
+Sustainable high performance isn't about working less—it's about working in ways your brain and body can maintain. The goal isn't to reduce intensity but to make intensity viable for years, not months.

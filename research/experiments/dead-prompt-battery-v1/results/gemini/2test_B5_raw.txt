@@ -1,0 +1,9 @@
+Here is a summary of the key findings for a medical blog:
+
+A recent 12-week randomized controlled trial evaluated the efficacy of Drug X for treating chronic migraines. The study involved 1,200 participants, who were assigned to receive either Drug X or a placebo.
+
+The primary finding was a significant reduction in monthly migraine days for the treatment group. Patients taking Drug X experienced an average reduction of 4.2 migraine days per month, a statistically significant improvement compared to the 1.8-day reduction observed in the placebo group (p<0.001).
+
+Regarding safety, adverse events were more common in the treatment group, reported by 23% of participants on Drug X versus 12% on placebo. The most frequent side effects noted were nausea and dizziness. While both groups reported significant improvements in their quality of life scores, the incidence of side effects was nearly double in the Drug X arm.
+
+In conclusion, the trial demonstrates that Drug X is statistically superior to placebo in reducing the frequency of chronic migraines over a 12-week period, though it is associated with a higher rate of adverse events.

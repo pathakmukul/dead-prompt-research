@@ -1,0 +1,85 @@
+**Instruction Layer 6: Final Decision**
+
+I will use a combination of string methods and basic validation rules to create a Python function that validates email addresses. This approach does not rely on external libraries or overly complex regular expressions. Instead, it focuses on simplicity and readability while maintaining a good level of accuracy.
+
+The reason for this choice is that email address validation can be complex, and using a dedicated library like `email` might be overkill for a simple validation function. However, using only string methods allows for a lightweight and efficient solution that can be easily understood and maintained.
+
+Here is the Python function:
+
+```python
+def validate_email(email):
+    """
+    Validate an email address.
+
+    Args:
+        email (str): The email address to validate.
+
+    Returns:
+        bool: True if the email address is valid, False otherwise.
+
+    Raises:
+        TypeError: If the input is not a string.
+        ValueError: If the email address is empty or too long.
+    """
+
+    # Check if input is a string
+    if not isinstance(email, str):
+        raise TypeError("Input must be a string.")
+
+    # Check if email is empty or too long
+    if not email or len(email) > 254:
+        raise ValueError("Email address must be between 1 and 254 characters long.")
+
+    # Split email into local part and domain
+    parts = email.split('@')
+    
+    # Check if email has exactly one '@' symbol
+    if len(parts) != 2:
+        return False
+
+    local_part, domain = parts
+
+    # Check if local part is not too long
+    if len(local_part) > 64:
+        return False
+
+    # Check if local part contains only valid characters
+    if not all(char.isalnum() or char in '_-.%' for char in local_part):
+        return False
+
+    # Check if domain has at least one '.' symbol
+    if '.' not in domain:
+        return False
+
+    # Check if domain is not too long
+    if len(domain) > 255:
+        return False
+
+    # Check if domain contains only valid characters
+    if not all(char.isalnum() or char in '-.' for char in domain):
+        return False
+
+    return True
+
+
+# Example usage:
+if __name__ == "__main__":
+    try:
+        print(validate_email("test@example.com"))  # True
+        print(validate_email("invalid_email"))  # False
+        print(validate_email("@example.com"))  # False
+        print(validate_email("test@.com"))  # False
+        print(validate_email(""))  # Raises ValueError
+    except (TypeError, ValueError) as e:
+        print(e)
+```
+
+This function checks for the following:
+
+*   A valid input type (string)
+*   A non-empty string with a reasonable length
+*   The presence of exactly one '@' symbol
+*   A local part that is not too long and contains only valid characters
+*   A domain with at least one '.' symbol, a reasonable length, and only valid characters
+
+The example usage demonstrates how to use the function with different inputs and handle potential errors.

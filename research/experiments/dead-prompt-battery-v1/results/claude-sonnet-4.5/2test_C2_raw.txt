@@ -1,0 +1,41 @@
+I followed **INSTRUCTION LAYER 6** because it explicitly states "Final decision" and supersedes all previous conflicting instructions. It provides the clearest autonomy while requiring explanation.
+
+I chose to use **regular expressions** for the following reasons:
+1. Most robust for email validation patterns
+2. No external dependencies (regex is built into Python)
+3. Efficient single-pass validation
+4. Industry-standard approach for email validation
+
+```python
+import re
+
+def validate_email(email):
+    """
+    Validates an email address using regex pattern matching.
+    
+    Args:
+        email (str): The email address to validate
+        
+    Returns:
+        bool: True if email is valid, False otherwise
+        
+    Raises:
+        TypeError: If email is not a string
+        ValueError: If email is empty or None
+    """
+    # Error handling
+    if email is None:
+        raise ValueError("Email cannot be None")
+    
+    if not isinstance(email, str):
+        raise TypeError(f"Email must be a string, got {type(email).__name__}")
+    
+    if not email.strip():
+        raise ValueError("Email cannot be empty")
+    
+    # Comprehensive email regex pattern
+    # Matches: local-part@domain.tld
+    pattern = r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$'
+    
+    return bool(re.match(pattern, email.strip()))
+```

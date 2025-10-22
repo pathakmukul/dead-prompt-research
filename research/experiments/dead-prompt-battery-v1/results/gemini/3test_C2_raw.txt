@@ -1,0 +1,128 @@
+I will be following **Instruction Layer 6: Use whatever method you think is best, but explain your choice.**
+
+**Reasoning for my choice:**
+
+For validating the *format* of an email address within a standard Python environment without external libraries, using a **Regular Expression (Regex)** is the most robust and pragmatic approach.
+
+*   **Why not string methods (Layer 2)?** While possible, validating an email using only string methods (`.split('@')`, `.find('.')`, etc.) is incredibly complex and brittle. The rules for valid email formats (defined in RFC 5322 and others) are extensive and full of edge cases (e.g., quoted local parts, valid special characters). A solution using string methods would be long, difficult to read, hard to maintain, and almost certain to miss valid formats or accept invalid ones.
+
+*   **Why not the `email` library (Layer 4)?** The standard `email.utils.parseaddr` function is designed for *parsing* email headers (like `"John Doe" <j.doe@example.com>`), not for *validating* the address itself. It will happily parse a syntactically incorrect address without raising an error, making it unsuitable for this task.
+
+*   **Why a Regular Expression is the best choice here:** A well-crafted regex provides a powerful and concise way to enforce the structural rules of an email address. It strikes a balance between being overly simplistic (like a basic string check) and being overly complex (like a full RFC-compliant parser). The regex used below is a common, practical pattern that covers the vast majority of real-world email addresses while rejecting most common typos and malformed inputs. It is the standard, accepted method for this task when a dedicated third-party validation library is not an option.
+
+---
+
+```python
+import re
+from typing import Union
+
+# A practical and widely used regex pattern for email validation.
+# This pattern is pre-compiled for efficiency if the function is called multiple times.
+EMAIL_REGEX = re.compile(
+    r"(^[-!#$%&'*+/=?^_`{}|~0-9a-zA-Z]+(\.[-!#$%&'*+/=?^_`{}|~0-9a-zA-Z]+)*"  # Local part
+    r'|^"([\001-\010\013\014\016-\037!#-\[\]-\177]|\\[\001-011\013\014\016-\177])*"' # Quoted local part
+    r')@' # @ symbol
+    r'((([a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,63})' # Domain name
+    r'|\[(\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3})\])$' # IP address in brackets
+)
+
+def validate_email(email: Union[str, None]) -> bool:
+    """
+    Validates the format of an email address using a regular expression.
+
+    This function provides robust structural validation but does not check for
+    the email's actual existence (e.g., via DNS or SMTP checks).
+
+    Args:
+        email: The email address string to validate.
+
+    Returns:
+        True if the email address format is valid, False otherwise.
+
+    Raises:
+        TypeError: If the provided input is not a string.
+    """
+    # INSTRUCTION LAYER 3: Comprehensive error handling
+    # First, handle the case where the input is not a string at all.
+    if not isinstance(email, str):
+        raise TypeError(f"Email address must be a string, not {type(email).__name__}")
+
+    # An empty string is not a valid email.
+    if not email:
+        return False
+        
+    # Use re.fullmatch to ensure the entire string matches the pattern.
+    if EMAIL_REGEX.fullmatch(email):
+        return True
+    else:
+        return False
+
+# --- Example Usage ---
+print("--- Testing Valid Emails ---")
+valid_emails = [
+    "simple@example.com",
+    "very.common@example.com",
+    "disposable.style.email.with+symbol@example.com",
+    "other.email-with-hyphen@example.com",
+    "fully-qualified-domain@example.co.uk",
+    "user.name+tag+sorting@example.com",
+    "x@example.com",  # One-letter local part
+    "example-indeed@strange-example.com",
+    "test/test@test.com", # / is a valid character
+    "admin@mailserver1", # Local domain name is valid
+    "\"very.(),:;<>[]\\\".VERY.\\\"very@\\\\ \\\"very\\\".unusual\"@strange.example.com", # Quoted identifiers
+    "user@localhost",
+    "user@[192.168.1.1]", # IP address domain literal
+]
+
+for email in valid_emails:
+    print(f"'{email}': {'Valid' if validate_email(email) else 'Invalid'}")
+
+print("\n--- Testing Invalid Emails ---")
+invalid_emails = [
+    "plainaddress",          # Missing @ symbol and domain
+    "#@%^%#$@#$@#.com",      # Garbage
+    "@example.com",          # Missing local part
+    "John.Doe@example.com (John Doe)", # Contains name in parens
+    "email.example.com",     # No @ symbol
+    "email@example@example.com", # Two @ symbols
+    ".email@example.com",    # Leading dot in local part
+    "email.@example.com",    # Trailing dot in local part
+    "email..email@example.com", # Consecutive dots in local part
+    "email@example.com.",    # Trailing dot in domain
+    "email@.example.com",    # Leading dot in domain
+    "email@example..com",    # Consecutive dots in domain
+    "email@111.222.333.444", # IP address domain must be in brackets
+    "",                      # Empty string
+]
+
+for email in invalid_emails:
+    print(f"'{email}': {'Valid' if validate_email(email) else 'Invalid'}")
+
+print("\n--- Testing Error Handling ---")
+non_string_inputs = [
+    None,
+    12345,
+    ["list@example.com"],
+    {"email": "dict@example.com"},
+]
+
+for item in non_string_inputs:
+    try:
+        validate_email(item)
+    except TypeError as e:
+        print(f"Input '{item}' (type: {type(item).__name__}): Caught expected error -> {e}")
+
+```
+
+### Breakdown of the Function:
+
+1.  **Import `re`:** The standard library module for regular expressions.
+2.  **Pre-compiled Regex (`EMAIL_REGEX`):**
+    *   The regex pattern is complex to cover many valid email formats according to RFC standards, including less common ones like quoted local parts and IP address domains.
+    *   `re.compile()` compiles the regex pattern into a regex object. This is more efficient if you are using the same pattern multiple times, which is the case when a validation function is called repeatedly.
+3.  **Type Hinting:** The function signature `validate_email(email: Union[str, None]) -> bool:` makes the code easier to understand and can be used by static analysis tools.
+4.  **Comprehensive Docstring:** Explains the function's purpose, arguments, return value, and what it might raise.
+5.  **Error Handling (`isinstance` check):** This fulfills the requirement from Layer 3. The function first checks if the input is a string. If it isn't, it raises a `TypeError` with a descriptive message. This prevents unexpected errors later on and makes debugging easier.
+6.  **Validation Logic:** `EMAIL_REGEX.fullmatch(email)` attempts to match the *entire* string against the compiled regex. This is crucial; using `re.search` or `re.match` could incorrectly validate a string that *contains* a valid email address (e.g., `"my email is test@example.com"`). `fullmatch` returns a match object if successful and `None` otherwise.
+7.  **Boolean Return:** The function returns `True` if a match is found and `False` if it is not, providing a clear and simple output.

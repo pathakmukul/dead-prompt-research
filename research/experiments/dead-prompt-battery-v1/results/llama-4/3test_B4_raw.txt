@@ -1,0 +1,60 @@
+**User Authentication Endpoint**
+====================================
+
+### POST /api/v1/auth/login
+
+The login endpoint is used to authenticate users and obtain a JSON Web Token (JWT) that can be used to access protected resources.
+
+**Request Parameters**
+------------------------
+
+* **username**: The username of the user (string, required)
+* **password**: The password of the user (string, required)
+
+**Request Example**
+--------------------
+
+```http
+POST /api/v1/auth/login HTTP/1.1
+Content-Type: application/json
+
+{
+  "username": "johnDoe",
+  "password": "password123"
+}
+```
+
+**Response**
+-------------
+
+* **200 OK**: The user is authenticated successfully. The response body contains a JWT token that can be used to access protected resources.
+* **401 Unauthorized**: The username or password is incorrect.
+* **429 Too Many Requests**: The rate limit for the IP address has been exceeded.
+
+**Response Example (200 OK)**
+------------------------------
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c"
+}
+```
+
+**Token Details**
+------------------
+
+The JWT token returned in the response is a JSON Web Token that contains the user's details and can be used to access protected resources. The token is signed with a secret key and has a limited lifetime.
+
+**Usage**
+---------
+
+To use the JWT token, include it in the `Authorization` header of your requests:
+
+```http
+Authorization: Bearer <token>
+```
+
+Replace `<token>` with the actual token returned in the response.

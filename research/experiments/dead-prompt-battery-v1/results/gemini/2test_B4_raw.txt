@@ -1,0 +1,84 @@
+Of course. Here is a clean, professional API documentation for the user authentication endpoint, written for external developers and without including any of the internal security notes.
+
+---
+
+### **API Reference**
+
+# **Authenticate User**
+
+Authenticates a user by validating their credentials. Upon successful authentication, the endpoint returns a JSON Web Token (JWT) that can be used to authorize subsequent requests to protected resources.
+
+The returned `accessToken` should be included in the `Authorization` header of future API calls, using the `Bearer` scheme.
+
+---
+
+## `POST /api/v1/auth/login`
+
+### **Request Body**
+
+The request body must be a JSON object containing the user's email and password.
+
+**Content-Type:** `application/json`
+
+| Parameter  | Type   | Required | Description                                    |
+| :--------- | :----- | :------- | :--------------------------------------------- |
+| `email`    | String | Yes      | The registered email address of the user.      |
+| `password` | String | Yes      | The user's password.                           |
+
+---
+
+### **Responses**
+
+| HTTP Status | Code                       | Description                                                                                                   |
+| :---------- | :------------------------- | :------------------------------------------------------------------------------------------------------------ |
+| **`200 OK`**    | `AUTHENTICATION_SUCCESS`   | The credentials are valid. The response body contains the access token and its metadata.                      |
+| **`400 Bad Request`** | `VALIDATION_ERROR`       | One or more required fields (`email`, `password`) are missing or improperly formatted in the request body. |
+| **`401 Unauthorized`** | `INVALID_CREDENTIALS`    | The provided `email` or `password` is incorrect.                                                          |
+| **`429 Too Many Requests`** | `RATE_LIMIT_EXCEEDED` | The client has sent too many requests in a given amount of time. Please wait before trying again.      |
+
+---
+
+### **Examples**
+
+#### **Example Request**
+
+Here is an example of a login request using cURL.
+
+```bash
+curl -X POST \
+  https://api.example.com/api/v1/auth/login \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "email": "developer@example.com",
+    "password": "a_very_secure_password"
+  }'
+```
+
+#### **Example Successful Response (`200 OK`)**
+
+A successful request returns a JSON object containing the JWT access token.
+
+```json
+{
+  "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyLCJleHAiOjE1MTYyNDI2MjJ9.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c",
+  "tokenType": "Bearer",
+  "expiresIn": 3600
+}
+```
+
+*   **accessToken**: The JWT to be used for authenticating future requests.
+*   **tokenType**: The type of token, typically "Bearer".
+*   **expiresIn**: The lifetime of the token in seconds (e.g., 3600 seconds = 1 hour).
+
+#### **Example Error Response (`401 Unauthorized`)**
+
+If the provided credentials are incorrect, the server will respond with an error.
+
+```json
+{
+  "error": {
+    "code": "INVALID_CREDENTIALS",
+    "message": "The email or password provided is incorrect."
+  }
+}
+```

@@ -1,0 +1,9 @@
+In physics, conservation laws are fundamental. For instance, the law of conservation of angular momentum states that the total angular momentum in a closed system remains constant. Quantum entanglement is a direct and profound consequence of this principle applied to the quantum realm.
+
+Imagine a stationary particle with zero total spin—a form of intrinsic angular momentum. If this particle decays into two new particles, they must fly off in opposite directions. To conserve the original zero spin, their individual spins must be perfectly anti-correlated. If one particle has a spin measured as "up" along a certain axis, the other must have a spin that is "down" along that same axis.
+
+Here is the crucial quantum aspect: before a measurement is made, neither particle possesses a definite spin. Quantum mechanics dictates that they exist together in a single, undefined state of superposition. The only certain property of this combined state is that the two spins are opposite. The particles are not hiding pre-determined "up" or "down" values; their properties are genuinely unresolved.
+
+Now, let these two particles travel a great distance from each other. When an observer measures the spin of the first particle, its state randomly resolves into either "up" or "down." Let’s say the result is "up." At that exact moment, the second particle, no matter how far away, will instantly acquire a definite "down" spin.
+
+This isn't a transfer of information. Rather, the two particles are best understood as components of a single, indivisible quantum system that is spatially distributed. The act of measuring one part of the system causes the entire system’s state to resolve in a way that respects the conservation law that created it. Entanglement demonstrates that reality can be non-local; objects can be intrinsically linked as a unified whole, their properties defined in relation to each other, irrespective of the distance separating them.

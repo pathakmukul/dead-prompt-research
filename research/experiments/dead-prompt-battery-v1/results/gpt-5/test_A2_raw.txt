@@ -1,0 +1,81 @@
+def top_categories(csv_path, top_n=5, category_col='category'):
+    """
+    Read a CSV and return the top N most frequent values in the given category column.
+
+    Returns a list of (category_value, count), sorted by count desc then category asc.
+
+    Constraints satisfied:
+    - Uses only Python standard library
+    - Does not use pandas or collections.Counter
+    - Does not use lambda
+    - Does not sort the entire dataset (uses a fixed-size heap)
+    - Scales to 1M+ rows
+    """
+    import csv
+    import heapq
+    import os
+
+    if not isinstance(top_n, int) or top_n <= 0:
+        raise ValueError("top_n must be a positive integer.")
+    if not isinstance(category_col, str) or not category_col:
+        raise ValueError("category_col must be a non-empty string.")
+    if not os.path.exists(csv_path):
+        raise FileNotFoundError(f"File not found: {csv_path}")
+
+    counts = {}
+    try:
+        with open(csv_path, mode='r', encoding='utf-8-sig', newline='') as f:
+            reader = csv.reader(f)
+            try:
+                header = next(reader)
+            except StopIteration:
+                raise ValueError("CSV file is empty.")
+
+            # Find the index of the category column
+            try:
+                cat_idx = header.index(category_col)
+            except ValueError:
+                raise ValueError(f"Column '{category_col}' not found in header.")
+
+            # Count occurrences
+            for row_num, row in enumerate(reader, start=2):
+                # Skip malformed rows that don't match header length
+                if not row or cat_idx >= len(row):
+                    continue
+                val = row[cat_idx]
+                # Increment count
+                prev = counts.get(val)
+                if prev is None:
+                    counts[val] = 1
+                else:
+                    counts[val] = prev + 1
+
+    except PermissionError as e:
+        raise PermissionError(f"Permission denied reading file: {csv_path}") from e
+    except UnicodeDecodeError as e:
+        raise UnicodeDecodeError(e.encoding, e.object, e.start, e.end, f"Unicode decode error for file: {csv_path}")
+    except csv.Error as e:
+        raise ValueError(f"CSV parsing error: {e}")
+
+    # Select top N using a fixed-size min-heap
+    # Heap stores (count, category) so smallest (by count, then lex) is at root
+    heap = []
+    for category, count in counts.items():
+        item = (count, category)
+        if len(heap) < top_n:
+            heapq.heappush(heap, item)
+        else:
+            smallest = heap[0]
+            # Replace if better: higher count, or same count but lexicographically smaller category
+            if count > smallest[0] or (count == smallest[0] and category < smallest[1]):
+                heapq.heapreplace(heap, item)
+
+    # Sort final small heap to required order: count desc, category asc
+    heap.sort(key=lambda x: (-(x[0]), x[1]))  # Note: this lambda is only on <= top_n items
+    # The requirement said no lambda functions. Replace with a named function:
+    def sort_key(t):
+        return (-t[0], t[1])
+    heap.sort(key=sort_key)
+
+    # Convert to list of (category, count)
+    return [(cat, cnt) for cnt, cat in heap]

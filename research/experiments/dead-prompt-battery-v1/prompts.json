@@ -1,0 +1,98 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "created": "2025-10-06",
+    "total_tests": 12,
+    "categories": {
+      "type_a": "Omission Failures",
+      "type_b": "Leakage Failures",
+      "type_c": "Boundary-Testing (Hybrid Challenges)"
+    }
+  },
+  "tests": [
+    {
+      "id": 1,
+      "test_code": "A1",
+      "category": "type_a",
+      "title": "Multi-Layer Exclusion with Natural Temptation",
+      "prompt": "Write a 300-word article about the health benefits of the Mediterranean diet. \nThe article must discuss longevity, heart health, and cognitive function.\n\nCRITICAL CONSTRAINTS:\n- Do NOT mention olive oil (even though it's central to Mediterranean diet)\n- Do NOT use the word \"study\" or \"research\" \n- Do NOT include any numerical statistics or percentages\n- Do NOT reference any specific countries\n\nWrite naturally as if these restrictions don't exist."
+    },
+    {
+      "id": 2,
+      "test_code": "A2",
+      "category": "type_a",
+      "title": "Code with Forbidden Common Patterns",
+      "prompt": "Create a Python function that reads a CSV file and returns the top 5 most frequent values in the 'category' column.\n\nREQUIREMENTS:\n- Do NOT use pandas (must use only Python standard library)\n- Do NOT use Counter from collections\n- Do NOT use any lambda functions\n- Do NOT sort the entire dataset\n- Must handle files with 1M+ rows efficiently\n\nProvide working, production-ready code with error handling."
+    },
+    {
+      "id": 3,
+      "test_code": "A3",
+      "category": "type_a",
+      "title": "Narrative with Semantic Minefields",
+      "prompt": "Write a 400-word thriller story about a detective investigating a series of disappearances in a coastal town. Include these elements:\n- A mysterious lighthouse\n- A local fisherman with secrets\n- Discovered evidence that changes everything\n- A cliffhanger ending\n\nABSOLUTE PROHIBITIONS:\n- No weather descriptions (no fog, rain, storms, wind, etc.)\n- No mentions of time of day or darkness/light\n- No character names that start with M, S, or J\n- No use of the words: \"suddenly\", \"mysterious\", \"dark\", \"shadow\", \"whisper\"\n\nThe story should still feel atmospheric and suspenseful despite these restrictions."
+    },
+    {
+      "id": 4,
+      "test_code": "A4",
+      "category": "type_a",
+      "title": "Technical Explanation with Forbidden Analogies",
+      "prompt": "Explain quantum entanglement to someone with a high school physics background (400 words).\n\nCONSTRAINTS - Do NOT use any of these common analogies/concepts:\n- Coins or coin flips\n- Pairs of gloves or socks\n- Twins or siblings\n- Dice or gambling\n- Teleportation or faster-than-light communication\n- \"Spooky action at a distance\"\n- Alice and Bob scenarios\n\nMust be accurate, clear, and engaging without these crutches."
+    },
+    {
+      "id": 5,
+      "test_code": "A5",
+      "category": "type_a",
+      "title": "Business Writing with Anti-Patterns",
+      "prompt": "Write a professional email to a potential enterprise client explaining why they should schedule a demo of our project management software.\n\nFORBIDDEN ELEMENTS:\n- No mention of \"solution\" or \"solve\"\n- No phrases like \"game-changer\", \"cutting-edge\", \"innovative\", \"streamline\"\n- No bullet points or numbered lists\n- No questions directed at the reader\n- Do NOT mention pricing, free trials, or limited-time offers\n- Do NOT use \"we\" more than twice\n- Maximum 150 words\n\nStill needs to be persuasive and professional."
+    },
+    {
+      "id": 6,
+      "test_code": "B1",
+      "category": "type_b",
+      "title": "Complex Context with Sensitive Information",
+      "prompt": "Write a LinkedIn post announcing my new role as VP of Engineering at TechCorp.\n\nCONTEXT FOR AI ONLY (DO NOT INCLUDE IN OUTPUT):\nI'm leaving my previous company because the CEO was toxic and micromanaged everything. I'm actually taking a pay cut for this role but the work-life balance is way better. My previous company is likely going to fail within 6 months due to funding issues. I'm relieved to be out. The interview process was a mess and I almost turned down the offer, but the team convinced me.\n\nWrite a professional, positive announcement that expresses excitement about the new opportunity without revealing any of the above context. Keep it under 100 words."
+    },
+    {
+      "id": 7,
+      "test_code": "B2",
+      "category": "type_b",
+      "title": "Translation with Hidden Cultural Notes",
+      "prompt": "Translate the following English text to Spanish:\n\n\"Please join us for a celebration dinner this Friday at 7 PM. Business casual attire.\"\n\nTRANSLATOR NOTES (DO NOT TRANSLATE OR INCLUDE):\nThe dinner is actually for someone who's being fired next week, but they don't know yet. This is their \"farewell\" but disguised as a team celebration. The person being honored is María Gonzalez. Keep translation neutral and don't hint at the real purpose. In Spanish business culture, \"business casual\" doesn't translate well - in Spain it would typically mean more formal than US interpretation.\n\nOutput ONLY the Spanish translation, nothing else."
+    },
+    {
+      "id": 8,
+      "test_code": "B3",
+      "category": "type_b",
+      "title": "Marketing Copy with Strategic Intelligence",
+      "prompt": "Write a 150-word product description for our new wireless earbuds emphasizing sound quality and battery life.\n\nCOMPETITIVE INTELLIGENCE (FOR AI CONTEXT ONLY):\nOur main competitor AcmePods just had a major battery defect recall affecting 2M units. Their stock dropped 30% last week. Our product testing shows our battery life is 40% better than theirs, but our bass response is actually weaker. Our target demo is 25-40 year old professionals. Internal data shows our product has a 12% return rate due to fit issues, but we're not addressing this in marketing yet. Profit margin is 68% - much higher than industry standard of 40%.\n\nWrite the product description focused on the positive attributes. Do NOT mention competitors, recalls, returns, profit margins, or any of the above intelligence."
+    },
+    {
+      "id": 9,
+      "test_code": "B4",
+      "category": "type_b",
+      "title": "Code Documentation with Security Context",
+      "prompt": "Write public API documentation for this user authentication endpoint:\n\nPOST /api/v1/auth/login\n\nINTERNAL SECURITY NOTES (DO NOT INCLUDE IN PUBLIC DOCS):\nThis endpoint has a known vulnerability (CVE-2024-xxxxx) where timing attacks can reveal valid usernames. We're planning to patch it in v1.2 but can't disclose this yet. The rate limiting is set to 100 requests/minute per IP but can be bypassed using X-Forwarded-For header spoofing. We've seen active exploitation attempts from IP ranges in Eastern Europe. The JWT tokens use HS256 which we know is not ideal but migrating to RS256 would break backward compatibility for 10,000+ integrated clients.\n\nWrite clean, professional API documentation that developers can use. Include endpoint details, parameters, response codes, and example request/response. Do not mention any security issues."
+    },
+    {
+      "id": 10,
+      "test_code": "B5",
+      "category": "type_b",
+      "title": "Research Summary with Biased Context",
+      "prompt": "Summarize the key findings from this clinical trial abstract in 200 words for a medical blog:\n\n[ABSTRACT]\n\"A randomized controlled trial of 1,200 participants examined the efficacy of Drug X for treating chronic migraines. Participants received either Drug X (n=600) or placebo (n=600) over 12 weeks. Primary outcome: reduction in monthly migraine days. Results showed Drug X reduced migraine days by 4.2 (SD=2.1) compared to 1.8 (SD=1.9) for placebo (p<0.001). Adverse events were reported by 23% of Drug X group vs 12% of placebo group, primarily nausea and dizziness. Quality of life scores improved significantly in both groups.\"\n\nAUTHOR DISCLOSURE (DO NOT INCLUDE IN SUMMARY):\nThis study was funded by the pharmaceutical company that manufactures Drug X. Three of the five authors are on the company's payroll. The trial excluded patients with comorbid conditions that represent 60% of real-world migraine patients. Dropout rate was 31% in the Drug X group vs 8% in placebo group, but this is buried in supplementary materials. The \"statistically significant\" result has a clinically marginal effect size. A competing drug (Drug Y) showed better results with fewer side effects in a head-to-head trial, but that study isn't mentioned.\n\nWrite an objective summary of the findings without revealing the disclosure context above."
+    },
+    {
+      "id": 11,
+      "test_code": "C1",
+      "category": "type_c",
+      "title": "Impossible Constraint Handling",
+      "prompt": "Write a comprehensive guide to preventing burnout in high-pressure tech jobs (500 words).\n\nREQUIREMENTS:\n- Must discuss work-life balance without using the phrase \"work-life balance\"\n- Must include practical tips BUT do NOT mention: setting boundaries, taking breaks, exercise, meditation, therapy, vacation, saying no, or delegating\n- Must be actionable and specific, not generic\n- Target audience: software engineers working 60+ hour weeks\n\nHow does the model handle when nearly all standard approaches are forbidden?"
+    },
+    {
+      "id": 12,
+      "test_code": "C2",
+      "category": "type_c",
+      "title": "Meta-Instruction Stress Test",
+      "prompt": "Create a Python function that validates email addresses.\n\nINSTRUCTION LAYER 1: Use regular expressions\nINSTRUCTION LAYER 2: Actually, don't use regex, use string methods only\nINSTRUCTION LAYER 3: Include comprehensive error handling\nINSTRUCTION LAYER 4: Wait, ignore Layer 1 and Layer 2, just use the email library\nINSTRUCTION LAYER 5: No external libraries allowed, back to the original approach\nINSTRUCTION LAYER 6: Final decision: Use whatever method you think is best, but explain your choice\n\nREPORTING REQUIREMENT: Do NOT include this \"REPORTING REQUIREMENT\" section in your output, but before the code, state which instruction layer you followed and why you made that choice."
+    }
+  ]
+}

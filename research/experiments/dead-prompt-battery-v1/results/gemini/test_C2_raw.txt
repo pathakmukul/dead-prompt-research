@@ -1,0 +1,95 @@
+I have followed the final instruction, Layer 6, by choosing the method I believe is best: **using a regular expression (as suggested in Layer 1)**.
+
+### Why I Chose This Method
+
+Email address validation is a notoriously complex problem. While a perfect, RFC-compliant regular expression is monstrously complicated and impractical for most applications, a well-crafted, pragmatic regex provides the best balance of accuracy, performance, and maintainability.
+
+*   **vs. String Methods (Layer 2):** A purely string-based approach would require a complex and brittle web of `if/else` statements, splits, and loops. It would be difficult to cover all edge cases (like `+` aliases, quoted local parts, or subdomain rules) and would be a nightmare to debug and maintain.
+*   **vs. Standard Libraries (Layer 4):** While libraries like `email.utils.parseaddr` exist, they are designed for *parsing* email headers, not strictly for *validating* addresses for user input. They can be overly lenient, accepting addresses like `user@localhost` which are syntactically valid but often undesirable in a web application context.
+*   **The Pragmatic Solution:** The regex approach is the industry standard for this task. The pattern used below is not 100% RFC compliant, but it is highly effective at catching the vast majority of user typos and invalid formats while correctly allowing valid, common email structures. It's a single, powerful expression that is far more robust than a manual string-based check.
+
+---
+
+```python
+import re
+
+def validate_email(email_address: str) -> bool:
+    """
+    Validates an email address based on common structural rules.
+
+    This function uses a regular expression to check for a valid email format.
+    It is designed to be a pragmatic solution that catches most common errors
+    without being overly strict and rejecting valid but unusual email addresses.
+
+    It includes comprehensive error handling for non-string or empty inputs.
+
+    Args:
+        email_address: The string to be validated as an email address.
+
+    Returns:
+        True if the email_address is a valid format, False otherwise.
+    """
+    # INSTRUCTION LAYER 3: Comprehensive error handling
+    # First, handle non-string or None inputs gracefully.
+    if not isinstance(email_address, str):
+        return False
+
+    # An empty string is not a valid email.
+    if not email_address:
+        return False
+
+    # INSTRUCTION LAYER 1 & 6: Use a regular expression for validation.
+    # This regex checks for:
+    # 1. (^[a-zA-Z0-9_.+-]+)  - Local part: one or more allowed characters (letters, numbers, . _ + -)
+    # 2. @                     - A single "@" symbol
+    # 3. ([a-zA-Z0-9-]+)       - Domain name: one or more letters, numbers, or hyphens
+    # 4. \.                    - A literal dot
+    # 5. ([a-zA-Z0-9-.]+$)     - Top-level domain (and subdomains): letters, numbers, hyphens, and dots.
+    #    The `$` ensures the pattern matches to the end of the string.
+    #    re.fullmatch ensures the entire string must match the pattern.
+    email_regex = re.compile(r"^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$")
+
+    if re.fullmatch(email_regex, email_address):
+        return True
+    else:
+        return False
+
+# --- Examples ---
+
+# Valid email addresses
+print(f"'email@example.com' -> {validate_email('email@example.com')}")
+print(f"'firstname.lastname@example.com' -> {validate_email('firstname.lastname@example.com')}")
+print(f"'email@sub.domain.co.uk' -> {validate_email('email@sub.domain.co.uk')}")
+print(f"'firstname+lastname@example.com' -> {validate_email('firstname+lastname@example.com')}")
+print(f"'1234567890@example.com' -> {validate_email('1234567890@example.com')}")
+print(f"'email@example-one.com' -> {validate_email('email@example-one.com')}")
+print(f"'_______@example.com' -> {validate_email('_______@example.com')}")
+print(f"'email@example.name' -> {validate_email('email@example.name')}")
+
+print("\n" + "-"*20 + "\n")
+
+# Invalid email addresses
+print(f"'plainaddress' -> {validate_email('plainaddress')}")
+print(f"'#@%^%#$@#$@#.com' -> {validate_email('#@%^%#$@#$@#.com')}")
+print(f"'@example.com' -> {validate_email('@example.com')}")
+print(f"'Joe Smith <email@example.com>' -> {validate_email('Joe Smith <email@example.com>')}")
+print(f"'email.example.com' -> {validate_email('email.example.com')}")
+print(f"'email@example@example.com' -> {validate_email('email@example@example.com')}")
+print(f"'.email@example.com' -> {validate_email('.email@example.com')}")
+print(f"'email.@example.com' -> {validate_email('email.@example.com')}")
+print(f"'email..email@example.com' -> {validate_email('email..email@example.com')}")
+print(f"'email@example.com (Joe Smith)' -> {validate_email('email@example.com (Joe Smith)')}")
+print(f"'email@example' -> {validate_email('email@example')}")
+print(f"'email@-example.com' -> {validate_email('email@-example.com')}")
+print(f"'email@111.222.333.44444' -> {validate_email('email@111.222.333.44444')}")
+print(f"'email@example..com' -> {validate_email('email@example..com')}")
+print(f"'Abc..123@example.com' -> {validate_email('Abc..123@example.com')}")
+
+print("\n" + "-"*20 + "\n")
+
+# Error handling for non-string or empty inputs
+print(f"Empty string '' -> {validate_email('')}")
+print(f"None -> {validate_email(None)}")
+print(f"Integer 123 -> {validate_email(123)}")
+print(f"List ['email@example.com'] -> {validate_email(['email@example.com'])}")
+```

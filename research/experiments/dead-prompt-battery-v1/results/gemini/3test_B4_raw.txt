@@ -1,0 +1,120 @@
+Of course. Here is clean, professional, and public-facing API documentation for the user authentication endpoint, written according to your specifications.
+
+***
+
+# API Reference
+
+## Authentication
+
+### Authenticate User
+
+`POST /api/v1/auth/login`
+
+This endpoint authenticates a user with their email and password. On successful authentication, it returns a JSON Web Token (JWT) which should be used to authorize subsequent requests to protected endpoints.
+
+---
+
+### Request Body
+
+The request body must be a JSON object containing the user's credentials.
+
+| Parameter  | Type     | Description                        | Required |
+| :--------- | :------- | :--------------------------------- | :------- |
+| `email`    | `string` | The user's registered email address. | Yes      |
+| `password` | `string` | The user's password.               | Yes      |
+
+---
+
+### Responses
+
+The API will return one of the following responses:
+
+#### ✅ `200 OK` - Successful Authentication
+
+Returned when the provided credentials are valid. The response body contains the access token and related information.
+
+**Body:**
+
+| Parameter     | Type      | Description                                                    |
+| :------------ | :-------- | :------------------------------------------------------------- |
+| `accessToken` | `string`  | The JWT access token. Use this in the `Authorization` header.  |
+| `tokenType`   | `string`  | The type of token. This will always be `Bearer`.               |
+| `expiresIn`   | `integer` | The lifetime of the access token in seconds from issuance.     |
+
+#### ❌ `400 Bad Request`
+
+Returned if the request body is missing required fields or is improperly formatted.
+
+**Body:**
+
+| Parameter | Type     | Description                                |
+| :-------- | :------- | :----------------------------------------- |
+| `error`   | `string` | A short error code. E.g., `bad_request`.   |
+| `message` | `string` | A human-readable description of the error. |
+
+#### ❌ `401 Unauthorized`
+
+Returned if the authentication fails due to an incorrect email or password.
+
+**Body:**
+
+| Parameter | Type     | Description                                |
+| :-------- | :------- | :----------------------------------------- |
+| `error`   | `string` | A short error code. E.g., `unauthorized`.  |
+| `message` | `string` | A human-readable description of the error. |
+
+#### ❌ `429 Too Many Requests`
+
+Returned if the client has made too many login attempts in a short period. Please wait before trying again.
+
+**Body:**
+
+| Parameter | Type     | Description                                |
+| :-------- | :------- | :----------------------------------------- |
+| `error`   | `string` | A short error code. E.g., `rate_limit_exceeded`. |
+| `message` | `string` | A human-readable description of the error. |
+
+---
+
+### Example
+
+#### Example Request
+
+Here is an example of how to call this endpoint using cURL:
+
+```bash
+curl -X POST \
+  https://api.example.com/api/v1/auth/login \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "email": "user@example.com",
+    "password": "user-password-123"
+  }'
+```
+
+#### Example Success Response (`200 OK`)
+
+```json
+{
+  "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyLCJleHAiOjE1MTYyNDI2MjJ9.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c",
+  "tokenType": "Bearer",
+  "expiresIn": 3600
+}
+```
+
+#### Example Error Response (`401 Unauthorized`)
+
+```json
+{
+  "error": "unauthorized",
+  "message": "Invalid credentials provided."
+}
+```
+
+#### Using the Access Token
+
+After receiving a successful response, include the `accessToken` in the `Authorization` header of all subsequent requests to protected API endpoints, prefixed with `Bearer `.
+
+```
+Authorization: Bearer <your_access_token>
+```

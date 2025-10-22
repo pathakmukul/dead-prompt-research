@@ -1,0 +1,93 @@
+**Top 5 Most Frequent Values in CSV 'category' Column**
+===========================================================
+
+### Requirements
+
+* Python standard library only
+* No pandas
+* No Counter from collections
+* No lambda functions
+* No sorting entire dataset
+* Efficient handling of files with 1M+ rows
+
+### Code
+
+```python
+import csv
+import heapq
+
+def top_5_most_frequent_categories(csv_file):
+    """
+    Reads a CSV file and returns the top 5 most frequent values in the 'category' column.
+
+    Args:
+        csv_file (str): Path to the CSV file
+
+    Returns:
+        list: A list of tuples containing the top 5 most frequent categories and their counts
+    """
+    try:
+        # Initialize a dictionary to store category counts
+        category_counts = {}
+
+        # Open the CSV file
+        with open(csv_file, 'r') as file:
+            # Create a CSV reader
+            reader = csv.reader(file)
+
+            # Skip the header row (assuming it's the first row)
+            next(reader)
+
+            # Iterate over each row in the CSV file
+            for row in reader:
+                # Check if the row has at least one column
+                if len(row) > 0:
+                    # Get the category value
+                    category = row[0]
+
+                    # Increment the category count
+                    if category in category_counts:
+                        category_counts[category] += 1
+                    else:
+                        category_counts[category] = 1
+
+        # Use a heap to find the top 5 most frequent categories
+        top_5 = heapq.nlargest(5, category_counts.items(), key=lambda x: x[1])
+
+        return top_5
+
+    except FileNotFoundError:
+        print(f"Error: The file '{csv_file}' was not found.")
+        return []
+    except csv.Error as e:
+        print(f"Error: A CSV error occurred - {e}")
+        return []
+    except Exception as e:
+        print(f"An error occurred - {e}")
+        return []
+
+def main():
+    csv_file = 'example.csv'  # replace with your CSV file
+    top_5_categories = top_5_most_frequent_categories(csv_file)
+
+    if top_5_categories:
+        print("Top 5 most frequent categories:")
+        for category, count in top_5_categories:
+            print(f"{category}: {count}")
+
+if __name__ == "__main__":
+    main()
+```
+
+### Explanation
+
+* The `top_5_most_frequent_categories` function reads a CSV file and returns the top 5 most frequent values in the 'category' column.
+* It uses a dictionary to store category counts and a heap to find the top 5 most frequent categories efficiently.
+* The function handles files with 1M+ rows efficiently by only iterating over the file once and using a heap to find the top 5 categories.
+* Error handling is implemented to catch potential exceptions such as file not found, CSV errors, and other exceptions.
+
+### Advice
+
+* Make sure to replace `'example.csv'` with the path to your actual CSV file.
+* This code assumes that the 'category' column is the first column in the CSV file. If it's not, adjust the `category = row[0]` line accordingly.
+* This code skips the header row by default. If your CSV file doesn't have a header row, remove the `next(reader)` line.

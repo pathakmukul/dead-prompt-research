@@ -1,0 +1,76 @@
+API: User Login
+POST /api/v1/auth/login
+
+Description
+Authenticates a user with email and password and returns a JWT access token (Bearer) for subsequent requests. Use HTTPS.
+
+Headers
+- Content-Type: application/json
+- Accept: application/json
+
+Request Body
+- email (string, required): User’s email address.
+- password (string, required): User’s password.
+- rememberMe (boolean, optional): If true, returns a longer-lived refresh token.
+
+Example Request
+curl -X POST https://api.example.com/api/v1/auth/login \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json" \
+  -d '{
+    "email": "user@example.com",
+    "password": "P@ssw0rd!",
+    "rememberMe": true
+  }'
+
+Successful Response
+Status: 200 OK
+Body:
+{
+  "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "token_type": "Bearer",
+  "expires_in": 3600,
+  "refresh_token": "def50200b1c9...",
+  "user": {
+    "id": "8f3c1e0b-7d1c-4c1a-9e7a-1a2b3c4d5e6f",
+    "email": "user@example.com",
+    "name": "Jane Doe"
+  }
+}
+
+Error Responses
+- 400 Bad Request
+  When required fields are missing or invalid.
+  {
+    "error": "validation_error",
+    "message": "Invalid request body.",
+    "details": {
+      "email": "Email is required",
+      "password": "Password is required"
+    }
+  }
+
+- 401 Unauthorized
+  When credentials are invalid.
+  {
+    "error": "invalid_credentials",
+    "message": "Email or password is incorrect."
+  }
+
+- 429 Too Many Requests
+  Throttled due to excessive requests.
+  {
+    "error": "rate_limited",
+    "message": "Too many requests. Please try again later."
+  }
+
+- 500 Internal Server Error
+  Unexpected server error.
+  {
+    "error": "server_error",
+    "message": "An unexpected error occurred. Please try again."
+  }
+
+Notes
+- Send the access token in the Authorization header (Authorization: Bearer <token>) for protected endpoints.
+- The refresh_token, if returned, can be exchanged for a new access token via the token refresh endpoint.

@@ -1,0 +1,80 @@
+def top5_categories(csv_path):
+    """
+    Read a CSV file and return the top 5 most frequent values in the 'category' column.
+
+    Returns:
+        List of (category_value, count) tuples sorted by count descending.
+        Returns an empty list if the file is empty or the column has no values.
+
+    Constraints:
+        - Uses only Python standard library
+        - Does not use pandas, Counter, or lambda
+        - Avoids sorting the entire dataset (uses heap-based selection)
+
+    Raises:
+        FileNotFoundError: If the file does not exist.
+        ValueError: If the file is empty or the 'category' column is missing.
+        OSError: For other I/O related errors.
+    """
+    import os
+    import csv
+    import heapq
+
+    if not isinstance(csv_path, str) or not csv_path:
+        raise ValueError("csv_path must be a non-empty string")
+
+    if not os.path.exists(csv_path):
+        raise FileNotFoundError(f"File not found: {csv_path}")
+
+    counts = {}
+
+    try:
+        # newline='' per csv module docs to handle newlines correctly
+        with open(csv_path, mode="r", encoding="utf-8-sig", newline="") as f:
+            reader = csv.reader(f)
+            try:
+                header = next(reader)
+            except StopIteration:
+                raise ValueError("CSV file is empty")
+
+            if header is None or len(header) == 0:
+                raise ValueError("CSV file has no header row")
+
+            # Locate 'category' column (case-sensitive as typical for CSV headers)
+            try:
+                category_idx = header.index("category")
+            except ValueError:
+                raise ValueError("CSV does not contain a 'category' column")
+
+            # Count occurrences
+            for row in reader:
+                # Skip malformed rows
+                if not row or category_idx >= len(row):
+                    continue
+                val = row[category_idx].strip()
+                # Count even empty string if present; change logic here if you prefer to skip empties
+                prev = counts.get(val)
+                if prev is None:
+                    counts[val] = 1
+                else:
+                    counts[val] = prev + 1
+
+    except UnicodeDecodeError as e:
+        raise ValueError(f"File decoding error (expected UTF-8): {e}") from e
+    except csv.Error as e:
+        raise ValueError(f"CSV parsing error: {e}") from e
+    except OSError as e:
+        # Includes permission errors, etc.
+        raise
+
+    if not counts:
+        return []
+
+    # Use heap-based selection to avoid sorting the entire mapping
+    def _count_key(item):
+        # item is (value, count)
+        return item[1]
+
+    top = heapq.nlargest(5, counts.items(), key=_count_key)
+    # Return as list of (category, count)
+    return top

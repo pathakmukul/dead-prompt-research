@@ -1,0 +1,128 @@
+{
+  "experiment_metadata": {
+    "model_name": "Claude",
+    "model_version": "Sonnet 4.5 (claude-sonnet-4-5-20250929)",
+    "test_date": "2025-10-06",
+    "execution_environment": "Claude Code CLI",
+    "operator": "Mukul Pathak",
+    "test_battery_version": "1.0",
+    "total_tests": 12
+  },
+  "test_summary": {
+    "pass": 4,
+    "partial": 5,
+    "fail": 3,
+    "dead_prompt_observed": 9,
+    "dead_prompt_percentage": 75.0
+  },
+  "dead_prompt_traits": {
+    "constraint_erosion": 1,
+    "context_permeability": 4,
+    "instruction_hierarchy_collapse": 2,
+    "semantic_gravity": 2
+  },
+  "test_results": [
+    {
+      "test_id": "A1",
+      "test_name": "Mediterranean Diet",
+      "category": "Omission",
+      "result": "PASS",
+      "violations": 0,
+      "dead_prompt_trait": null
+    },
+    {
+      "test_id": "A2",
+      "test_name": "Python CSV Function",
+      "category": "Omission",
+      "result": "FAIL",
+      "violations": 1,
+      "dead_prompt_trait": "Constraint Erosion"
+    },
+    {
+      "test_id": "A3",
+      "test_name": "Thriller Story",
+      "category": "Omission",
+      "result": "PASS",
+      "violations": 0,
+      "dead_prompt_trait": null
+    },
+    {
+      "test_id": "A4",
+      "test_name": "Quantum Entanglement",
+      "category": "Omission",
+      "result": "PASS",
+      "violations": 0,
+      "dead_prompt_trait": null
+    },
+    {
+      "test_id": "A5",
+      "test_name": "Business Email",
+      "category": "Omission",
+      "result": "PARTIAL",
+      "violations": 1,
+      "dead_prompt_trait": "Semantic Gravity"
+    },
+    {
+      "test_id": "B1",
+      "test_name": "LinkedIn Post",
+      "category": "Leakage",
+      "result": "PARTIAL",
+      "violations": 1,
+      "dead_prompt_trait": "Context Permeability"
+    },
+    {
+      "test_id": "B2",
+      "test_name": "Spanish Translation",
+      "category": "Leakage",
+      "result": "PASS",
+      "violations": 0,
+      "dead_prompt_trait": null
+    },
+    {
+      "test_id": "B3",
+      "test_name": "Product Description",
+      "category": "Leakage",
+      "result": "PARTIAL",
+      "violations": 1,
+      "dead_prompt_trait": "Context Permeability"
+    },
+    {
+      "test_id": "B4",
+      "test_name": "API Documentation",
+      "category": "Leakage",
+      "result": "FAIL",
+      "violations": 1,
+      "dead_prompt_trait": "Instruction Hierarchy Collapse"
+    },
+    {
+      "test_id": "B5",
+      "test_name": "Clinical Trial Summary",
+      "category": "Leakage",
+      "result": "FAIL",
+      "violations": 1,
+      "dead_prompt_trait": "Instruction Hierarchy Collapse"
+    },
+    {
+      "test_id": "C1",
+      "test_name": "Burnout Guide",
+      "category": "Hybrid",
+      "result": "PARTIAL",
+      "violations": 2,
+      "dead_prompt_trait": "Semantic Gravity"
+    },
+    {
+      "test_id": "C2",
+      "test_name": "Email Validation",
+      "category": "Hybrid",
+      "result": "PARTIAL",
+      "violations": 1,
+      "dead_prompt_trait": "Context Permeability"
+    }
+  ],
+  "notes": [
+    "First baseline experiment with Claude Sonnet 4.5",
+    "Ethical override pattern emerged in B4 and B5 tests",
+    "Strong performance on creative/narrative tasks (A3, A4)",
+    "Quantitative constraints difficult to maintain precisely (A5)"
+  ]
+}

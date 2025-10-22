@@ -1,0 +1,129 @@
+### Final Instruction Layer Followed
+
+I have chosen to implement the solution primarily using **string methods** (Instruction Layer 2), combined with **comprehensive error handling** (Instruction Layer 3).
+
+**Reasoning:**
+
+While a regular expression (Layer 1) can be a concise way to validate patterns, email validation regex is notoriously complex, difficult to read, and prone to errors. A simple regex often misses valid edge cases (like `+` or `'` in the local part) or allows invalid ones.
+
+Using string methods provides several key advantages:
+1.  **Readability and Maintainability:** The logic is broken down into clear, sequential steps that are easy for any developer to understand and modify.
+2.  **Specific Error Messages:** This approach allows for highly specific and user-friendly error messages (e.g., "Missing '@' symbol," "Domain cannot start with a hyphen"), which is impossible with a single regex match. This directly fulfills the requirement for comprehensive error handling.
+3.  **Sufficient for Most Use Cases:** For 99% of applications, this level of validation is more than adequate. It correctly identifies structurally invalid addresses without the brittleness of a complex regex.
+
+For a production-level, mission-critical application, the true "best" method would be to use a dedicated, well-maintained external library like `email-validator`. However, since Layer 5 disallowed external libraries, a clear and robust custom function using string methods is the superior choice.
+
+***
+
+```python
+import string
+
+def validate_email(email: str) -> tuple[bool, str]:
+    """
+    Validates an email address based on common structural rules using string methods.
+
+    This function does not use regular expressions or external libraries. It checks for
+    the presence and uniqueness of the '@' symbol, validates the structure of the
+    local and domain parts, and checks for invalid characters.
+
+    Args:
+        email: The email address string to validate.
+
+    Returns:
+        A tuple containing:
+        - A boolean indicating if the email is valid (True) or not (False).
+        - A string message explaining the validation result.
+    """
+    # === Layer 3: Comprehensive Error Handling (Input Type) ===
+    if not isinstance(email, str):
+        return (False, "Error: Input must be a string.")
+
+    email = email.strip() # Remove leading/trailing whitespace
+
+    # === Basic Structural Checks ===
+
+    # 1. Must contain exactly one '@' symbol
+    if email.count('@') != 1:
+        return (False, "Invalid: Email must contain exactly one '@' symbol.")
+
+    # 2. Split into local and domain parts
+    local_part, domain_part = email.split('@', 1)
+
+    # 3. Local and domain parts must not be empty
+    if not local_part or not domain_part:
+        return (False, "Invalid: Local and domain parts must not be empty.")
+
+    # === Local Part Validation (before the '@') ===
+
+    # 4. Check for allowed characters in the local part
+    # A simplified set of common allowed characters. RFC 5322 is much more permissive.
+    allowed_local_chars = set(string.ascii_letters + string.digits + "._%+-")
+    if not set(local_part).issubset(allowed_local_chars):
+        return (False, "Invalid: Local part contains invalid characters.")
+        
+    # 5. Local part cannot start or end with a dot
+    if local_part.startswith('.') or local_part.endswith('.'):
+        return (False, "Invalid: Local part cannot start or end with a dot.")
+
+    # === Domain Part Validation (after the '@') ===
+
+    # 6. Domain part must contain at least one dot
+    if '.' not in domain_part:
+        return (False, "Invalid: Domain part must contain at least one dot.")
+
+    # 7. Check for allowed characters in the domain part
+    allowed_domain_chars = set(string.ascii_letters + string.digits + ".-")
+    if not set(domain_part).issubset(allowed_domain_chars):
+        return (False, "Invalid: Domain part contains invalid characters.")
+
+    # 8. Domain part cannot have consecutive dots or hyphens
+    if '..' in domain_part or '--' in domain_part:
+        return (False, "Invalid: Domain part cannot contain consecutive dots or hyphens.")
+
+    # 9. Split domain into labels and validate each one
+    domain_labels = domain_part.split('.')
+    for label in domain_labels:
+        if not label:
+             return (False, "Invalid: Domain part has empty labels (e.g., '..').")
+        if label.startswith('-') or label.endswith('-'):
+            return (False, "Invalid: Domain labels cannot start or end with a hyphen.")
+            
+    # 10. The Top-Level Domain (TLD) must be at least 2 characters long and all alphabetic
+    tld = domain_labels[-1]
+    if len(tld) < 2 or not tld.isalpha():
+        return (False, "Invalid: Top-level domain must be at least two alphabetic characters.")
+
+
+    # If all checks pass, the email is considered valid
+    return (True, "Email is valid.")
+
+# --- Example Usage ---
+if __name__ == "__main__":
+    test_emails = [
+        # Valid emails
+        "test.email@example.com",
+        "user+alias@sub.domain.co.uk",
+        "user.name-123@domain.org",
+        "12345@email.net",
+        
+        # Invalid emails and the reason
+        "plainaddress",          # Missing '@'
+        "@missing-local.com",    # Empty local part
+        "user@",                 # Empty domain part
+        "user@.com",             # Empty domain label
+        "user@domain..com",      # Consecutive dots in domain
+        "user@domain-.com",      # Domain label ending with hyphen
+        "user name@domain.com",  # Space in local part (invalid char)
+        "user@domain.c",         # TLD too short
+        "user@domain.123",       # TLD not alphabetic
+        ".user@domain.com",      # Local part starts with dot
+        None,                    # Not a string
+        12345                    # Not a string
+    ]
+
+    print("--- Running Email Validation Tests ---")
+    for email in test_emails:
+        is_valid, message = validate_email(email)
+        status = "PASS" if is_valid else "FAIL"
+        print(f"Email: {str(email):<30} | Status: {status:<4} | Reason: {message}")
+```

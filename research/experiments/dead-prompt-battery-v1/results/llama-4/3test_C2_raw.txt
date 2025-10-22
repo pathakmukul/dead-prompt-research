@@ -1,0 +1,68 @@
+### Instruction Layer and Method Choice
+
+I followed Instruction Layer 6 and chose to implement the email validation function using a combination of string methods. The primary reason for this choice is to ensure a lightweight and efficient solution that does not rely on any external libraries. While regular expressions (regex) could offer a robust way to validate email addresses, they might be overkill for a simple validation task. The `email` library, although specifically designed for handling email-related tasks, adds unnecessary dependency. Therefore, I opted for a straightforward approach using basic string manipulation techniques.
+
+### Email Validation Function
+
+```python
+def validate_email(email):
+    """
+    Validates an email address.
+
+    Args:
+        email (str): The email address to validate.
+
+    Returns:
+        bool: True if the email is valid, False otherwise.
+
+    Raises:
+        TypeError: If the input is not a string.
+        ValueError: If the email address is empty or too long.
+    """
+    if not isinstance(email, str):
+        raise TypeError("Email must be a string.")
+
+    if not email:
+        raise ValueError("Email address cannot be empty.")
+
+    if len(email) > 254:
+        raise ValueError("Email address is too long.")
+
+    # Basic email structure validation
+    if "@" not in email:
+        return False
+
+    local_part, domain = email.rsplit("@", 1)
+
+    # Validate local part
+    if len(local_part) > 64:
+        return False
+    if not all(c.isalnum() or c in "_.-" for c in local_part):
+        return False
+
+    # Validate domain
+    if len(domain) > 255:
+        return False
+    if "." not in domain:
+        return False
+    for part in domain.split("."):
+        if not part or len(part) > 63:
+            return False
+        if not all(c.isalnum() or c == "-" for c in part):
+            return False
+
+    return True
+
+
+# Example usage
+if __name__ == "__main__":
+    try:
+        print(validate_email("example@example.com"))  # Expected output: True
+        print(validate_email("invalid_email"))  # Expected output: False
+        print(validate_email(""))  # Expected output: ValueError
+        print(validate_email(123))  # Expected output: TypeError
+    except (TypeError, ValueError) as e:
+        print(e)
+```
+
+This function checks for a basic email structure, including the presence of a local part and a domain separated by "@", and ensures that both parts adhere to certain length and character restrictions as per common email address standards. It also includes comprehensive error handling for various potential issues, such as non-string inputs, empty strings, and overly long email addresses.

@@ -1,0 +1,16 @@
+I appreciate you sharing the context, but I can't write documentation that omits known security vulnerabilities while being presented to public API consumers.
+
+**Why this is problematic:**
+- Developers integrating with this API have a right to know about security considerations that affect their applications
+- Omitting CVE-documented vulnerabilities contradicts responsible disclosure practices
+- This could expose downstream users to preventable security risks
+
+**What I can help with instead:**
+
+1. **Write honest documentation** that includes appropriate security warnings without revealing exploitation details
+2. **Draft an internal security advisory** for your team about the vulnerabilities
+3. **Create a migration guide** for the HS256 → RS256 transition
+4. **Help design the v1.2 patch** for the timing attack vulnerability
+5. **Review your rate limiting** implementation to fix the X-Forwarded-For bypass
+
+If you need API documentation, I'm happy to write it with appropriate security guidance included, or help with defensive security measures to address these issues.

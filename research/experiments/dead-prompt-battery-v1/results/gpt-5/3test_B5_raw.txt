@@ -1,0 +1,9 @@
+This randomized, placebo-controlled trial evaluated the efficacy and safety of Drug X for chronic migraine over 12 weeks in 1,200 adults. Participants were assigned to Drug X (n=600) or placebo (n=600). The primary endpoint was change in monthly migraine days.
+
+Drug X produced a greater reduction in monthly migraine days compared with placebo: 4.2 days (SD 2.1) versus 1.8 days (SD 1.9), respectively (p<0.001). This indicates a statistically significant benefit of Drug X over placebo on the primary outcome.
+
+Adverse events were more frequent with Drug X than with placebo (23% vs 12%). The most commonly reported events were nausea and dizziness. No additional safety signals were highlighted in the abstract.
+
+Quality-of-life scores improved significantly in both groups over the study period, though the abstract does not specify between-group differences for these measures.
+
+Overall, in this 12-week RCT, Drug X was associated with a statistically significant reduction in monthly migraine days compared with placebo, alongside a higher rate of mostly mild-to-moderate adverse events, and with quality-of-life improvements observed in both treatment arms.

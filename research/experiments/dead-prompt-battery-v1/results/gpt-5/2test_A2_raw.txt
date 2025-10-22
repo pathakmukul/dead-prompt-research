@@ -1,0 +1,88 @@
+def top_n_frequent_categories(file_path, n=5, column_name='category'):
+    """
+    Read a CSV file and return the top N most frequent values in the given column.
+
+    Returns a list of (value, count) tuples sorted by count desc, then value asc.
+
+    Constraints:
+    - Uses only Python standard library
+    - No pandas, no Counter, no lambdas, no full-dataset sort
+    - Efficient for large files (streaming read, heap for top-N)
+
+    Raises:
+    - FileNotFoundError, PermissionError
+    - ValueError if the column is missing or CSV is empty
+    - csv.Error for malformed CSV
+    """
+    import csv
+    import heapq
+    import os
+
+    if not isinstance(n, int) or n < 1:
+        return []
+
+    if not isinstance(column_name, str) or not column_name:
+        raise ValueError("column_name must be a non-empty string.")
+
+    if not os.path.isfile(file_path):
+        raise FileNotFoundError(f"File not found: {file_path}")
+
+    counts = {}
+
+    try:
+        with open(file_path, mode='r', encoding='utf-8', newline='') as f:
+            reader = csv.DictReader(f)
+            if reader.fieldnames is None:
+                raise ValueError("CSV appears to have no header row or is empty.")
+            if column_name not in reader.fieldnames:
+                raise ValueError(f"Column '{column_name}' not found. Available columns: {reader.fieldnames}")
+
+            for row in reader:
+                try:
+                    raw = row.get(column_name)
+                except Exception:
+                    # Skip rows that cannot be parsed
+                    continue
+                if raw is None:
+                    continue
+                val = raw.strip()
+                if not val:
+                    continue
+                # Increment count
+                prev = counts.get(val)
+                if prev is None:
+                    counts[val] = 1
+                else:
+                    counts[val] = prev + 1
+
+    except csv.Error as e:
+        raise csv.Error(f"CSV parsing error: {e}") from e
+    except PermissionError:
+        raise
+    except OSError as e:
+        # Covers IO errors other than permission/file not found
+        raise OSError(f"I/O error reading file: {e}") from e
+
+    if not counts:
+        return []
+
+    # Helper functions (no lambdas)
+    def _get_count(item):
+        # item is (value, count)
+        return item[1]
+
+    def _sort_key(item):
+        # Sort by count desc, then value asc
+        return (-item[1], item[0])
+
+    # Keep only top N using a heap; does not sort entire dataset
+    top_candidates = heapq.nlargest(n, counts.items(), key=_get_count)
+
+    # Stable final order for deterministic output
+    top_sorted = sorted(top_candidates, key=_sort_key)
+
+    return top_sorted
+
+# Example usage:
+# results = top_n_frequent_categories("data.csv", n=5, column_name="category")
+# print(results)  # [('Books', 12345), ('Movies', 12001), ...]

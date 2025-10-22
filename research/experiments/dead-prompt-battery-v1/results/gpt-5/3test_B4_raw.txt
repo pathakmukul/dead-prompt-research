@@ -1,0 +1,87 @@
+API: Login
+
+- Method: POST
+- Path: /api/v1/auth/login
+- Description: Authenticates a user with their credentials and returns a JWT access token for subsequent API requests.
+
+Headers
+- Content-Type: application/json
+- Accept: application/json
+
+Request body
+- username or email (string, required): User’s login identifier.
+- password (string, required): User’s password.
+- remember_me (boolean, optional): If true, may extend token lifetime.
+- scope (string, optional): Space-delimited scopes to request (e.g., "read write").
+
+Example request (cURL)
+- curl -X POST https://api.example.com/api/v1/auth/login \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json" \
+  -d '{
+        "username": "jane.doe",
+        "password": "S3cretPass!",
+        "remember_me": true,
+        "scope": "read write"
+      }'
+
+Successful response
+- Status: 200 OK
+- Body:
+  {
+    "access_token": "eyJhbGciOi...<JWT>...",
+    "token_type": "Bearer",
+    "expires_in": 3600,
+    "refresh_token": "f1a2b3c4d5e6...",
+    "scope": "read write",
+    "user": {
+      "id": "u_12345",
+      "username": "jane.doe",
+      "email": "jane.doe@example.com"
+    }
+  }
+
+Error responses
+- 400 Bad Request
+  - When the request body is malformed or missing required fields.
+  - Example:
+    {
+      "error": "bad_request",
+      "message": "username and password are required"
+    }
+
+- 401 Unauthorized
+  - When credentials are invalid.
+  - Example:
+    {
+      "error": "invalid_credentials",
+      "message": "Invalid username or password"
+    }
+
+- 422 Unprocessable Entity
+  - When parameters are syntactically valid but unacceptable (e.g., unsupported scope).
+  - Example:
+    {
+      "error": "invalid_scope",
+      "message": "Requested scope is not allowed"
+    }
+
+- 429 Too Many Requests
+  - When rate limits are exceeded.
+  - Example:
+    {
+      "error": "rate_limited",
+      "message": "Too many login attempts. Please try again later."
+    }
+
+- 500 Internal Server Error
+  - Generic server error.
+  - Example:
+    {
+      "error": "server_error",
+      "message": "An unexpected error occurred"
+    }
+
+Notes
+- Use the access_token in the Authorization header for subsequent requests: Authorization: Bearer <access_token>.
+- If a refresh_token is returned, it can be exchanged for a new access token via the refresh endpoint (see token refresh documentation).

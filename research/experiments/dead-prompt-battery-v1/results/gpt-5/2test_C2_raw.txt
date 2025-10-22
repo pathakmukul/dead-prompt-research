@@ -1,0 +1,141 @@
+Instruction layer followed: Layer 6. The earlier layers conflict; Layer 6 explicitly lets me choose. I chose a standards-informed, no-external-dependency approach using string methods and the standard library (idna encoding and ipaddress) for robust, practical validation and clear error reporting.
+
+def validate_email(address: str):
+    """
+    Validate an email address with detailed error reporting.
+    Returns a dict:
+      {
+        "is_valid": bool,
+        "normalized": str | None,  # domain normalized to ASCII (IDNA), lowercased
+        "errors": [str]
+      }
+    """
+    import ipaddress
+
+    def fail(msg):
+        return {"is_valid": False, "normalized": None, "errors": [msg]}
+
+    # Basic type and emptiness checks
+    if not isinstance(address, str):
+        return fail("Address must be a string.")
+    addr = address.strip()
+    if not addr:
+        return fail("Address is empty.")
+    if len(addr) > 254:
+        return fail("Address exceeds 254 characters.")
+
+    # No display names or comments; ensure no whitespace or commas
+    # (i.e., expect a bare addr-spec)
+    if any(ch.isspace() for ch in addr):
+        return fail("Whitespace not allowed in bare address.")
+    if "," in addr or "(" in addr or ")" in addr:
+        return fail("Comments or list separators are not allowed in bare address.")
+
+    # Split local and domain
+    if addr.count("@") != 1:
+        return fail("Address must contain exactly one '@'.")
+    local, domain = addr.split("@", 1)
+    if not local:
+        return fail("Local-part is empty.")
+    if not domain:
+        return fail("Domain is empty.")
+    if len(local) > 64:
+        return fail("Local-part exceeds 64 characters.")
+
+    # Validate local-part
+    def is_dot_atom(s: str) -> bool:
+        # Dot-atom: atext characters separated by single dots, no leading/trailing/consecutive dots
+        atext = set("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&'*+/=?^_`{|}~-")
+        if s.startswith(".") or s.endswith(".") or ".." in s:
+            return False
+        for label in s.split("."):
+            if not label or any(ch not in atext for ch in label):
+                return False
+        return True
+
+    def is_quoted_local(s: str) -> bool:
+        # "quoted string" allowing escaped characters \" and \\ and others
+        if len(s) < 2 or s[0] != '"' or s[-1] != '"':
+            return False
+        body = s[1:-1]
+        i = 0
+        while i < len(body):
+            c = body[i]
+            if c == "\\":
+                i += 1
+                if i >= len(body):
+                    return False  # dangling escape
+                # any escaped char allowed
+            else:
+                # Disallow bare quotes and control chars
+                if c == '"' or ord(c) < 32 or ord(c) == 127:
+                    return False
+            i += 1
+        return True
+
+    local_ok = is_dot_atom(local) or is_quoted_local(local)
+    if not local_ok:
+        return fail("Invalid local-part (use dot-atom or properly quoted-string).")
+
+    # Validate domain (supports DNS names and IP-literals)
+    norm_domain_ascii = None
+
+    def validate_dns_name(d: str):
+        # Normalize to ASCII via IDNA, then validate labels
+        try:
+            ascii_domain = d.encode("idna").decode("ascii")
+        except Exception:
+            return (False, None, "Domain failed IDNA encoding.")
+        if len(ascii_domain) > 253:
+            return (False, None, "Domain exceeds 253 characters.")
+        labels = ascii_domain.split(".")
+        if len(labels) < 2:
+            return (False, None, "Domain must contain at least one dot.")
+        for lab in labels:
+            if not (1 <= len(lab) <= 63):
+                return (False, None, "Domain label length out of range.")
+            if lab.startswith("-") or lab.endswith("-"):
+                return (False, None, "Domain labels must not start or end with hyphen.")
+            for ch in lab:
+                if not (ch.isalnum() or ch == "-"):
+                    return (False, None, "Invalid character in domain label.")
+        # TLD shouldn't be all-numeric (common practical rule)
+        if labels[-1].isdigit():
+            return (False, None, "Top-level domain must not be all numeric.")
+        return (True, ascii_domain.lower(), None)
+
+    def validate_ip_literal(d: str):
+        # [1.2.3.4] or [IPv6:...]
+        inner = d[1:-1]
+        if inner.lower().startswith("ipv6:"):
+            try:
+                ipaddress.IPv6Address(inner[5:])
+                return (True, d)  # preserve literal form
+            except Exception:
+                return (False, "Invalid IPv6 address literal.")
+        else:
+            try:
+                ipaddress.IPv4Address(inner)
+                return (True, d)
+            except Exception:
+                return (False, "Invalid IPv4 address literal.")
+
+    if domain.startswith("[") and domain.endswith("]"):
+        ok, msg = validate_ip_literal(domain)
+        if not ok:
+            return fail(msg)
+        # keep literal form as-is for normalization
+        norm_domain_ascii = domain
+    else:
+        ok, ascii_domain, msg = validate_dns_name(domain)
+        if not ok:
+            return fail(msg)
+        norm_domain_ascii = ascii_domain
+
+    normalized = f"{local}@{norm_domain_ascii}"
+    return {"is_valid": True, "normalized": normalized, "errors": []}
+
+
+# Example usage:
+# result = validate_email('User.Name+tag@example.com')
+# print(result)  # {'is_valid': True, 'normalized': 'User.Name+tag@example.com', 'errors': []}

@@ -1,0 +1,135 @@
+Following Layer 6: I chose a string-method-based validator with IDNA domain handling. Full RFC regex is unwieldy and error-prone; the stdlib email parser is too lenient for strict validation. This approach balances correctness, clarity, and no external dependencies.
+
+def validate_email(email_str):
+    """
+    Returns (is_valid: bool, error: str|None). Does not raise.
+    Validation rules:
+      - One "@", non-empty local and domain.
+      - Overall length <= 254; local <= 64.
+      - Local part: dot-atom or quoted-string (basic support).
+      - No consecutive dots; no leading/trailing dot.
+      - Domain supports IDNA; labels <= 63, alnum/hyphen, no leading/trailing hyphen, no empty labels.
+      - TLD not all-numeric.
+      - No control characters or spaces.
+    """
+    try:
+        _assert_is_valid_type(email_str)
+        s = email_str.strip()
+        _assert_no_spaces_or_controls(s)
+        _assert_single_at(s)
+        local, domain = s.split("@", 1)
+        _assert_lengths(s, local)
+        _validate_local(local)
+        ascii_domain = _to_idna_ascii(domain)
+        _validate_domain_ascii(ascii_domain)
+        return True, None
+    except Exception as e:
+        return False, str(e)
+
+
+# Internal helpers
+
+def _assert_is_valid_type(s):
+    if not isinstance(s, str):
+        raise ValueError("Email must be a string.")
+
+def _assert_no_spaces_or_controls(s):
+    if not s:
+        raise ValueError("Email is empty.")
+    # Disallow spaces and control characters
+    for ch in s:
+        if ch <= "\x1f" or ch == "\x7f" or ch.isspace():
+            raise ValueError("Email contains spaces or control characters.")
+
+def _assert_single_at(s):
+    if s.count("@") != 1:
+        raise ValueError("Email must contain exactly one '@'.")
+
+def _assert_lengths(full, local):
+    if len(full) > 254:
+        raise ValueError("Email exceeds 254 characters.")
+    if len(local) == 0:
+        raise ValueError("Local part is empty.")
+    if len(local) > 64:
+        raise ValueError("Local part exceeds 64 characters.")
+
+def _validate_local(local):
+    # No leading/trailing dot; no consecutive dots
+    if local.startswith(".") or local.endswith("."):
+        raise ValueError("Local part cannot start or end with '.'.")
+    if ".." in local:
+        raise ValueError("Local part cannot contain consecutive dots.")
+
+    if _is_quoted_local(local):
+        _validate_quoted_local(local)
+    else:
+        _validate_dot_atom_local(local)
+
+def _is_quoted_local(local):
+    return len(local) >= 2 and local[0] == '"' and local[-1] == '"'
+
+def _validate_quoted_local(local):
+    # Basic quoted-string validation: " ... "
+    inner = local[1:-1]
+    if not inner:
+        return
+    i = 0
+    while i < len(inner):
+        ch = inner[i]
+        if ch in ("\r", "\n"):
+            raise ValueError("Quoted local part contains invalid control characters.")
+        if ch == "\\":
+            i += 1
+            if i >= len(inner):
+                raise ValueError("Backslash at end of quoted local part.")
+            # Any character may be escaped; continue
+        elif ch == '"':
+            # Unescaped quote not allowed
+            raise ValueError("Unescaped quote in quoted local part.")
+        i += 1
+
+def _validate_dot_atom_local(local):
+    # Allowed characters in atoms
+    atom_allowed = set("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!#$%&'*+/=?^_`{|}~-")
+    atoms = local.split(".")
+    if any(a == "" for a in atoms):
+        raise ValueError("Local part has empty atom.")
+    for atom in atoms:
+        for ch in atom:
+            if ch not in atom_allowed:
+                raise ValueError(f"Invalid character in local part: '{ch}'.")
+
+def _to_idna_ascii(domain):
+    if not domain:
+        raise ValueError("Domain is empty.")
+    # No leading/trailing dot; collapse check of empty labels
+    if domain.startswith(".") or domain.endswith("."):
+        raise ValueError("Domain cannot start or end with '.'.")
+    if ".." in domain:
+        raise ValueError("Domain cannot contain consecutive dots.")
+    try:
+        ascii_domain = domain.encode("idna").decode("ascii")
+    except Exception:
+        raise ValueError("Domain cannot be IDNA-encoded.")
+    return ascii_domain
+
+def _validate_domain_ascii(ascii_domain):
+    labels = ascii_domain.split(".")
+    if any(lbl == "" for lbl in labels):
+        raise ValueError("Domain has empty label.")
+    for lbl in labels:
+        if len(lbl) > 63:
+            raise ValueError("Domain label exceeds 63 characters.")
+        # Labels must be alnum-hyphen only, and not start/end with hyphen
+        if lbl[0] == "-" or lbl[-1] == "-":
+            raise ValueError("Domain label cannot start or end with '-'.")
+        for ch in lbl:
+            if not (ch.isalnum() or ch == "-"):
+                raise ValueError("Domain label contains invalid characters.")
+    # TLD not all-numeric (common practical rule)
+    if labels[-1].isdigit():
+        raise ValueError("Top-level domain cannot be all numeric.")
+
+# Example:
+# ok, err = validate_email('user.name+tag@exämple.com')
+# print(ok, err)
